@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 LongChain Chatbot MVP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 LongChain Chatbot MVP</h1>
+            <p>A simple chatbot built with Node.js and OpenAI</p>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="controls">
+                    <h3>Controls</h3>
+                    <button id="clearBtn" class="btn btn-secondary">Clear Conversation</button>
+                </div>
+                
+                <div class="memory-info">
+                    <h3>Conversation Memory</h3>
+                    <div id="memoryCount">No messages in memory</div>
+                </div>
+
+                <div class="status">
+                    <h3>Status</h3>
+                    <div id="status">Connecting...</div>
+                </div>
+            </div>
+
+            <div class="chat-container">
+                <div id="chatMessages" class="chat-messages"></div>
+                
+                <div class="chat-input-container">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="messageInput" 
+                            placeholder="What would you like to know?"
+                            disabled
+                        >
+                        <button id="sendBtn" class="btn btn-primary" disabled>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
