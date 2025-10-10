@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@langchain/core':
+        specifier: ^0.3.78
+        version: 0.3.78(openai@4.104.0(zod@3.25.76))
+      '@langchain/openai':
+        specifier: ^0.6.14
+        version: 0.6.14(@langchain/core@0.3.78(openai@4.104.0(zod@3.25.76)))
       cors:
         specifier: ^2.8.5
         version: 2.8.5

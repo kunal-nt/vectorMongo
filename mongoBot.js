@@ -1,34 +1,67 @@
-// LongChainChatbot.js
-const { MongoClient } = require("mongodb");
-const { OpenAI } = require("openai");
-const { OpenAIEmbeddings } = require("langchain/embeddings/openai");
+// mongoBot.mjs
+import { MongoClient } from "mongodb";
+import OpenAI from "openai";
+import { OpenAIEmbeddings } from "@langchain/openai";
+import "dotenv/config";
 
-class LongChainChatbot {
+/**
+ * 🌟 Configuration
+ */
+const DB_NAME = "longchain";
+const COLLECTION_NAME = "feature_embeddings";
+const VECTOR_INDEX = "vector_index"; // must match Atlas vector search index
+const OPENAI_KEY = process.env.OPENAI_API_KEY;
+
+/**
+ * 📝 Chatbot Class Flow:
+ * 1. Initialize MongoDB & OpenAI
+ * 2. Query MongoDB embeddings
+ * 3. Stream GPT-4o response
+ * 4. If ecomm keywords present, include relevant features
+ */
+export class LongChainChatbot {
   constructor() {
-    this.openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    this.openai = new OpenAI({ apiKey: OPENAI_KEY });
     this.memory = [];
-
-    // MongoDB
     this.client = new MongoClient(process.env.MONGO_URI);
-    this.dbName = "langchain";
-    this.collectionName = "feature_embeddings";
   }
 
+  /** 🔌 Connect to MongoDB */
   async initDB() {
     if (!this.client.topology?.isConnected()) await this.client.connect();
-    this.db = this.client.db(this.dbName);
-    this.collection = this.db.collection(this.collectionName);
+    this.db = this.client.db(DB_NAME);
+    this.collection = this.db.collection(COLLECTION_NAME);
   }
 
-  /** Streaming GPT-4o response */
+  /** 🔥 Stream GPT-4o responses with ecomm feature lookup */
   async* getStreamingResponse(userInput) {
     try {
       this.memory.push({ role: "user", content: userInput });
+
+      // 1️⃣ Check for ecomm keywords
+      const ecommKeywords = ["ecomm", "e-commerce", "shop", "product", "cart", "checkout"];
+      const isEcomm = ecommKeywords.some((kw) => userInput.toLowerCase().includes(kw));
+
+      let featureResults = null;
+      if (isEcomm || true) {
+        console.log("🛒 Ecomm keyword detected, querying features...");
+        const promt = `find all realted features based on the following context 
+        ----
+        ${userInput}`
+        featureResults = await this.queryFeatures(userInput, 5);
+      }
+
+      // 2️⃣ System message
+      const systemContent = isEcomm
+        ? `You are a helpful AI assistant. List all  e-commerce features needed to make from the following features: ${featureResults.humanReadable.join(", ")}`
+        : "You are a helpful AI assistant.";
+
       const messages = [
-        { role: "system", content: "You are a helpful AI assistant." },
+        { role: "system", content: systemContent },
         ...this.memory,
       ];
 
+      // 3️⃣ Stream GPT response
       const stream = await this.openai.chat.completions.create({
         model: "gpt-4o",
         messages,
@@ -46,19 +79,26 @@ class LongChainChatbot {
         }
       }
 
+      // 4️⃣ Append ecomm results
+      if (featureResults) {
+        fullResponse += `\n\n📝 Feature Results:\nHuman-Readable: ${featureResults.humanReadable.join(" | ")}\nMachine-Readable: ${featureResults.machineReadable.join(" | ")}`;
+      }
+
+      console.log("🧩 fullResponse")
+      // console.log(fullResponse)
       this.memory.push({ role: "assistant", content: fullResponse });
     } catch (err) {
-      console.error("Error in streaming:", err);
+      console.error("❌ Error in streaming:", err);
       yield `Error: ${err.message}`;
     }
   }
 
-  /** Query MongoDB vector search */
+  /** 🔍 Query MongoDB vector search */
   async queryFeatures(userQuery, limit = 5) {
     await this.initDB();
 
     const embeddings = new OpenAIEmbeddings({
-      openAIApiKey: process.env.OPENAI_API_KEY,
+      openAIApiKey: OPENAI_KEY,
       model: "text-embedding-3-small",
     });
 
@@ -68,7 +108,7 @@ class LongChainChatbot {
       .aggregate([
         {
           $vectorSearch: {
-            index: "vector_index", // must match Atlas index
+            index: VECTOR_INDEX,
             queryVector,
             path: "vector",
             numCandidates: 50,
@@ -79,27 +119,36 @@ class LongChainChatbot {
           $project: {
             _id: 0,
             name: 1,
+            pathName: 1,
             pathId: 1,
             score: { $meta: "vectorSearchScore" },
           },
         },
       ])
       .toArray();
+console.log("🔍 MongoDB vector search results:", results);
 
-    return { outputjson: results.map((r) => r.pathId) };
+
+    return {
+      humanReadable: results.map((r) => r.pathName),
+      machineReadable: results.map((r) => r.pathId),
+    };
   }
 
+  /** 🗑 Clear chat memory */
   clearMemory() {
     this.memory = [];
   }
 
+  /** 🧠 Get memory */
   getMemory() {
     return this.memory;
   }
 
+  /** 📏 Memory length */
   getMemoryLength() {
     return this.memory.length;
   }
 }
 
-module.exports = LongChainChatbot;
+export default LongChainChatbot

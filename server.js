@@ -1,12 +1,20 @@
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
-const { v4: uuidv4 } = require('uuid');
-require('dotenv').config();
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import { v4 as uuidv4 } from 'uuid';
+import 'dotenv/config';
 
-const LongChainChatbot = require('./mongoBot.js');
+import { fileURLToPath } from 'url';
+import { dirname } from 'path';
 
-console.log(process.env.OPENAI_API_KEY)
+import LongChainChatbot from './mongoBot.js';
+
+
+// Recreate __filename and __dirname in ES module
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// console.log(process.env.OPENAI_API_KEY)
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -151,4 +159,5 @@ app.listen(PORT, () => {
     }
 });
 
-module.exports = app;
+// Export app for use in other modules
+export default app;
