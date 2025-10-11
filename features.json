@@ -1,734 +1,733 @@
 {
-    "features": [
-      {
-        "name": "Platform Preference",
-        "childType": "radio",
-        "features": [
-          {
-            "name": "Single Vendor",
-  
-            "childType": "radio",
-            "features": [
-              {
-                "name": "CMS Panel For Admin",
-  
-                "id": "aed4QfY"
-              }
-            ],
-            "id": "iRILsH9"
-          },
-          {
-            "name": "Multi Vendor",
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "CMS Panel for Admin",
-  
-                "id": "X3zjsuq"
-              },
-              {
-                "name": "CMS Panel For Vendors",
-  
-                "id": "rTYzLgu"
-              }
-            ],
-            "id": "swTzeoM"
-          }
-        ],
-        "id": "SyNjOiS"
-      },
-      {
-        "name": "User Registration and Authentication",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Login/Signup page",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Manual login with email verification",
-  
-                "id": "ciPH1W5"
-              },
-              {
-                "name": "Manual login with number verification",
-  
-                "id": "GDQJ4EX"
-              },
-              {
-                "name": "Facebook login",
-  
-                "id": "1BExsvW"
-              },
-              {
-                "name": "Google login",
-  
-                "id": "yyKJZRt"
-              },
-              {
-                "name": "Reset Password by phone/email",
-  
-                "id": "6Y0fU1A"
-              }
-            ],
-            "id": "U9WURev"
-          },
-          {
-            "name": "Two-factor authentication",
-  
-            "id": "3zVAg3B"
-          }
-        ],
-        "id": "s7A6YK6"
-      },
-      {
-        "name": "Home Page/Landing Page",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Top Banner and content Segment",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Dynamic",
-  
-                "id": "b23KoW9"
-              },
-              {
-                "name": "Static",
-                "id": "dgKHJh5"
-              }
-            ],
-            "id": "Zr5MmYa"
-          },
-          {
-            "name": "Best Category Segment",
-  
-            "id": "W8m4b3E"
-          },
-          {
-            "name": "Best Product Segment",
-  
-            "id": "zVrOReP"
-          },
-          {
-            "name": "Top Deal segment",
-  
-            "id": "ligE0CG"
-          },
-          {
-            "name": "Most Recommended Segment",
-  
-            "id": "zmP6lU5"
-          },
-          {
-            "name": "Previously Purchased segment",
-  
-            "id": "qoH51Du"
-          },
-          {
-            "name": "Custom Category Segment",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Dynamic",
-  
-                "id": "b23KoW9"
-              },
-              {
-                "name": "Static",
-  
-                "id": "dgKHJh5"
-              }
-            ],
-            "id": "cFuDlcY"
-          }
-        ],
-        "id": "P97lKkr"
-      },
-      {
-        "name": "Search bar",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Generic search",
-  
-            "id": "LJU9iIw"
-          },
-          {
-            "name": "Specific Search",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Category based search",
-  
-                "id": "4QlJX52"
-              },
-              {
-                "name": "Product based search",
-  
-                "id": "xw7nlee"
-              }
-            ],
-            "id": "b0w74a3"
-          }
-        ],
-        "id": "O8tGFby"
-      },
-      {
-        "name": "Header",
-  
-        "id": "8sovoEH"
-      },
-      {
-        "name": "Menu Bar",
-  
-        "id": "WYjVYDA"
-      },
-      {
-        "name": "Category Selection",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Subcategories",
-  
-            "id": "RMZn3K0"
-          },
-          {
-            "name": "Featured Categories",
-  
-            "id": "H7sKuJl"
-          },
-          {
-            "name": "Visual Navigation",
-  
-            "id": "W1xBfzn"
-          }
-        ],
-        "id": "5OEnycg"
-      },
-      {
-        "name": "Products Catalog Page",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Product Listing",
-  
-            "id": "lsu3H9Q"
-          },
-          {
-            "name": "Filtering and Sorting",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Price",
-  
-                "id": "9A7xvqp"
-              },
-              {
-                "name": "Customers Rating",
-  
-                "id": "4ShlaRQ"
-              },
-              {
-                "name": "Category/brand filter",
-  
-                "id": "4UXIce8"
-              },
-              {
-                "name": "Newest Arrivals",
-  
-                "id": "XmMmqPw"
-              },
-              {
-                "name": "Best-Selling",
-  
-                "id": "DsWuhat"
-              },
-              {
-                "name": "Discount or Savings",
-  
-                "id": "O1G1otv"
-              },
-              {
-                "name": "Size or Dimension",
-  
-                "id": "dkONXQ0"
-              },
-              {
-                "name": "Color",
-  
-                "id": "Mc6TATk"
-              }
-            ],
-            "id": "hEETgAj"
-          },
-          {
-            "name": "Pagination",
-  
-            "childType": "radio",
-            "features": [
-              {
-                "name": "Numeric Pagination",
-  
-                "id": "pSrXW9c"
-              },
-              {
-                "name": "Infinite Scrolling",
-  
-                "id": "ijhTuaK"
-              },
-              {
-                "name": "Load More Button",
-  
-                "id": "in9dGN6"
-              }
-            ],
-            "id": "hUGFw1W"
-          },
-          {
-            "name": "Related Items",
-  
-            "id": "LwXHsV6"
-          }
-        ],
-        "id": "W6AdEhN"
-      },
-      {
-        "name": "Wishlist",
-  
-        "id": "zcyryLN"
-      },
-      {
-        "name": "Product View Page",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Product Info",
-  
-            "id": "v8hH95p"
-          },
-          {
-            "name": "In depth product details",
-  
-            "id": "MLSc6dD"
-          },
-          {
-            "name": "Product video",
-  
-            "id": "VD91mlj"
-          },
-          {
-            "name": "Product Variants",
-  
-            "id": "SqbUm15"
-          },
-          {
-            "name": "Vendor Information",
-  
-            "id": "OnYpnap"
-          },
-          {
-            "name": "Quantity Selector",
-  
-            "id": "8oZ4oL1"
-          },
-          {
-            "name": "Other products of Brand",
-  
-            "id": "TYTVrmQ"
-          },
-          {
-            "name": "Reviews and Rating",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Review and Rating preview",
-  
-                "id": "qNethZ6"
-              },
-              {
-                "name": "Customer Reviews",
-  
-                "childType": "radio",
-                "features": [
-                  {
-                    "name": "Text based",
-  
-                    "id": "pFJfHm8"
-                  },
-                  {
-                    "name": "Multimedia based",
-  
-                    "id": "r6PpZ0T"
-                  }
-                ],
-                "id": "o7lXceZ"
-              },
-              {
-                "name": "Star Ratings",
-  
-                "id": "BcN099V"
-              },
-              {
-                "name": "Report or like Review",
-  
-                "id": "N4UG6v3"
-              },
-              {
-                "name": "Sort and Filter",
-  
-                "id": "jo4fBvr"
-              }
-            ],
-            "id": "LoIRdYF"
-          }
-        ],
-        "id": "IlHTC8n"
-      },
-      {
-        "name": "Cart System",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Add to Cart",
-  
-            "id": "qLBkEjN"
-          },
-          {
-            "name": "View Cart",
-  
-            "id": "CF9u3iV"
-          },
-          {
-            "name": "Edit Cart",
-  
-            "id": "EPE3Eel"
-          },
-          {
-            "name": "Proceed to Checkout",
-  
-            "id": "kZDqScw"
-          },
-          {
-            "name": "Save for Later",
-  
-            "id": "QhuddLZ"
-          },
-          {
-            "name": "Order Summary",
-  
-            "id": "9yqlysP"
-          },
-          {
-            "name": "Continue Shopping",
-  
-            "id": "GPbTBle"
-          }
-        ],
-        "id": "mp1qtl8"
-      },
-      {
-        "name": "Checkout Process",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Coupon system",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Coupon Creation",
-  
-                "id": "nxhE9at"
-              },
-              {
-                "name": "Coupon Management",
-  
-                "id": "tMYMaTn"
-              },
-              {
-                "name": "Coupon Distribution",
-  
-                "id": "NDJEGQj"
-              },
-              {
-                "name": "Coupon Tracking",
-  
-                "id": "Kzfc4yl"
-              },
-              {
-                "name": "Coupon Types",
-  
-                "childType": "checkBox",
-                "features": [
-                  {
-                    "name": "Single-Use Coupons",
-  
-                    "id": "Vu67hVe"
-                  },
-                  {
-                    "name": "Multi-Use",
-  
-                    "id": "JkEchcN"
-                  }
-                ],
-                "id": "Rtc5jIF"
-              }
-            ],
-            "id": "uit0y6g"
-          },
-          {
-            "name": "Payment Gateway",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Payment Processing",
-  
-                "id": "XSfZaqG"
-              },
-              {
-                "name": "Payment Methods",
-  
-                "childType": "radio",
-                "features": [
-                  {
-                    "name": "COD",
-  
-                    "id": "CMoLi6B"
-                  },
-                  {
-                    "name": "Third Party gateways",
-  
-                    "childType": "radio",
-                    "features": [
-                      {
-                        "name": "RazorPay",
-  
-                        "id": "6uaaJcP"
-                      },
-                      {
-                        "name": "Stripe",
-  
-                        "id": "EBDHkMB"
-                      },
-                      {
-                        "name": "Instamojo",
-  
-                        "id": "W6TIclH"
-                      },
-                      {
-                        "name": "Others",
-  
-                        "id": "tTVFlHX"
-                      }
-                    ],
-                    "id": "a9fcKn9"
-                  },
-                  {
-                    "name": "Other Gateways",
-  
-                    "childType": "checkBox",
-                    "features": [
-                      {
-                        "name": "Credit/Debit Cards",
-  
-                        "id": "0Beg63l"
-                      },
-                      {
-                        "name": "Net Banking",
-  
-                        "id": "Kg1l0wK"
-                      },
-                      {
-                        "name": "Paypal",
-  
-                        "id": "QXdMbfC"
-                      },
-                      {
-                        "name": "Paytm",
-  
-                        "id": "iZNi2fJ"
-                      },
-                      {
-                        "name": "GooglePay",
-  
-                        "id": "4qYsnfG"
-                      },
-                      {
-                        "name": "PhonePay",
-  
-                        "id": "Ak36IjM"
-                      }
-                    ],
-                    "id": "MujAqzq"
-                  }
-                ],
-                "id": "Wdu6cG9"
-              }
-            ],
-            "id": "ooA3LXx"
-          }
-        ],
-        "id": "QucXmco"
-      },
-      {
-        "name": "Help/Support",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "FAQ and Help Guidelines",
-  
-            "id": "HYR4n5M"
-          },
-          {
-            "name": "Live chat assistance",
-  
-            "id": "5XMrP9s"
-          },
-          {
-            "name": "Chatbot",
-  
-            "id": "Xp6Otzw"
-          }
-        ],
-        "id": "gYo3bti"
-      },
-      {
-        "name": "Shipping/Return System",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Shipping Summary",
-  
-            "id": "ncFft3t"
-          },
-          {
-            "name": "Shipping Tracking",
-  
-            "id": "qtSVDXq"
-          },
-          {
-            "name": "Shipping/Return Notifications",
-  
-            "id": "J6yVdVX"
-          },
-          {
-            "name": "Return Process",
-  
-            "id": "D3aRQVt"
-          },
-          {
-            "name": "Return Tracking",
-  
-            "id": "gm7qyOZ"
-          },
-          {
-            "name": "Refund Processing",
-  
-            "id": "ited2Yt"
-          }
-        ],
-        "id": "40TekEe"
-      },
-      {
-        "name": "About Us",
-  
-        "id": "zCHDBWO"
-      },
-      {
-        "name": "Contact Us",
-  
-        "id": "5TVSypk"
-      },
-      {
-        "name": "Newsletter",
-  
-        "id": "YMRZ63y"
-      },
-      {
-        "name": "Privacy Policy",
-  
-        "id": "kndbzT5"
-      },
-      {
-        "name": "Terms of Service",
-  
-        "id": "hmSdgHk"
-      },
-      {
-        "name": "Footer",
-  
-        "id": "7oYHFb6"
-      },
-      {
-        "name": "Account and profile",
-  
-        "id": "1lx4PG7"
-      },
-      {
-        "name": "Addons",
-  
-        "childType": "checkBox",
-        "features": [
-          {
-            "name": "Mobile App",
-  
-            "childType": "checkBox",
-            "features": [
-              {
-                "name": "Android",
-  
-                "id": "UbBdtgM"
-              },
-              {
-                "name": "IOS",
-  
-                "id": "O6ukJBk"
-              },
-              {
-                "name": "Hybrid",
-  
-                "id": "fLjzkJ0"
-              }
-            ],
-            "id": "j1DCt0X"
-          },
-          {
-            "name": "Personal Wallet",
-  
-            "id": "IdS4L4g"
-          },
-          {
-            "name": "Google Analytics",
-  
-            "id": "ADbrmb9"
-          },
-          {
-            "name": "Multi-Currency Support",
-  
-            "id": "kjNaEJG"
-          }
-        ],
-        "id": "J51IHWC"
-      }
-    ]
-  }
-  
+  "features": [
+    {
+      "name": "Platform Preference",
+      "childType": "radio",
+      "features": [
+        {
+          "name": "Single Vendor",
+
+          "childType": "radio",
+          "features": [
+            {
+              "name": "CMS Panel For Admin",
+
+              "id": "aed4QfY"
+            }
+          ],
+          "id": "iRILsH9"
+        },
+        {
+          "name": "Multi Vendor",
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "CMS Panel for Admin",
+
+              "id": "X3zjsuq"
+            },
+            {
+              "name": "CMS Panel For Vendors",
+
+              "id": "rTYzLgu"
+            }
+          ],
+          "id": "swTzeoM"
+        }
+      ],
+      "id": "SyNjOiS"
+    },
+    {
+      "name": "User Registration and Authentication",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Login/Signup page",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Manual login with email verification",
+
+              "id": "ciPH1W5"
+            },
+            {
+              "name": "Manual login with number verification",
+
+              "id": "GDQJ4EX"
+            },
+            {
+              "name": "Facebook login",
+
+              "id": "1BExsvW"
+            },
+            {
+              "name": "Google login",
+
+              "id": "yyKJZRt"
+            },
+            {
+              "name": "Reset Password by phone/email",
+
+              "id": "6Y0fU1A"
+            }
+          ],
+          "id": "U9WURev"
+        },
+        {
+          "name": "Two-factor authentication",
+
+          "id": "3zVAg3B"
+        }
+      ],
+      "id": "s7A6YK6"
+    },
+    {
+      "name": "Home Page/Landing Page",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Top Banner and content Segment",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Dynamic",
+
+              "id": "b23KoW9"
+            },
+            {
+              "name": "Static",
+              "id": "dgKHJh5"
+            }
+          ],
+          "id": "Zr5MmYa"
+        },
+        {
+          "name": "Best Category Segment",
+
+          "id": "W8m4b3E"
+        },
+        {
+          "name": "Best Product Segment",
+
+          "id": "zVrOReP"
+        },
+        {
+          "name": "Top Deal segment",
+
+          "id": "ligE0CG"
+        },
+        {
+          "name": "Most Recommended Segment",
+
+          "id": "zmP6lU5"
+        },
+        {
+          "name": "Previously Purchased segment",
+
+          "id": "qoH51Du"
+        },
+        {
+          "name": "Custom Category Segment",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Dynamic",
+
+              "id": "b23KoW9"
+            },
+            {
+              "name": "Static",
+
+              "id": "dgKHJh5"
+            }
+          ],
+          "id": "cFuDlcY"
+        }
+      ],
+      "id": "P97lKkr"
+    },
+    {
+      "name": "Search bar",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Generic search",
+
+          "id": "LJU9iIw"
+        },
+        {
+          "name": "Specific Search",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Category based search",
+
+              "id": "4QlJX52"
+            },
+            {
+              "name": "Product based search",
+
+              "id": "xw7nlee"
+            }
+          ],
+          "id": "b0w74a3"
+        }
+      ],
+      "id": "O8tGFby"
+    },
+    {
+      "name": "Header",
+
+      "id": "8sovoEH"
+    },
+    {
+      "name": "Menu Bar",
+
+      "id": "WYjVYDA"
+    },
+    {
+      "name": "Category Selection",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Subcategories",
+
+          "id": "RMZn3K0"
+        },
+        {
+          "name": "Featured Categories",
+
+          "id": "H7sKuJl"
+        },
+        {
+          "name": "Visual Navigation",
+
+          "id": "W1xBfzn"
+        }
+      ],
+      "id": "5OEnycg"
+    },
+    {
+      "name": "Products Catalog Page",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Product Listing",
+
+          "id": "lsu3H9Q"
+        },
+        {
+          "name": "Filtering and Sorting",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Price",
+
+              "id": "9A7xvqp"
+            },
+            {
+              "name": "Customers Rating",
+
+              "id": "4ShlaRQ"
+            },
+            {
+              "name": "Category/brand filter",
+
+              "id": "4UXIce8"
+            },
+            {
+              "name": "Newest Arrivals",
+
+              "id": "XmMmqPw"
+            },
+            {
+              "name": "Best-Selling",
+
+              "id": "DsWuhat"
+            },
+            {
+              "name": "Discount or Savings",
+
+              "id": "O1G1otv"
+            },
+            {
+              "name": "Size or Dimension",
+
+              "id": "dkONXQ0"
+            },
+            {
+              "name": "Color",
+
+              "id": "Mc6TATk"
+            }
+          ],
+          "id": "hEETgAj"
+        },
+        {
+          "name": "Pagination",
+
+          "childType": "radio",
+          "features": [
+            {
+              "name": "Numeric Pagination",
+
+              "id": "pSrXW9c"
+            },
+            {
+              "name": "Infinite Scrolling",
+
+              "id": "ijhTuaK"
+            },
+            {
+              "name": "Load More Button",
+
+              "id": "in9dGN6"
+            }
+          ],
+          "id": "hUGFw1W"
+        },
+        {
+          "name": "Related Items",
+
+          "id": "LwXHsV6"
+        }
+      ],
+      "id": "W6AdEhN"
+    },
+    {
+      "name": "Wishlist",
+
+      "id": "zcyryLN"
+    },
+    {
+      "name": "Product View Page",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Product Info",
+
+          "id": "v8hH95p"
+        },
+        {
+          "name": "In depth product details",
+
+          "id": "MLSc6dD"
+        },
+        {
+          "name": "Product video",
+
+          "id": "VD91mlj"
+        },
+        {
+          "name": "Product Variants",
+
+          "id": "SqbUm15"
+        },
+        {
+          "name": "Vendor Information",
+
+          "id": "OnYpnap"
+        },
+        {
+          "name": "Quantity Selector",
+
+          "id": "8oZ4oL1"
+        },
+        {
+          "name": "Other products of Brand",
+
+          "id": "TYTVrmQ"
+        },
+        {
+          "name": "Reviews and Rating",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Review and Rating preview",
+
+              "id": "qNethZ6"
+            },
+            {
+              "name": "Customer Reviews",
+
+              "childType": "radio",
+              "features": [
+                {
+                  "name": "Text based",
+
+                  "id": "pFJfHm8"
+                },
+                {
+                  "name": "Multimedia based",
+
+                  "id": "r6PpZ0T"
+                }
+              ],
+              "id": "o7lXceZ"
+            },
+            {
+              "name": "Star Ratings",
+
+              "id": "BcN099V"
+            },
+            {
+              "name": "Report or like Review",
+
+              "id": "N4UG6v3"
+            },
+            {
+              "name": "Sort and Filter",
+
+              "id": "jo4fBvr"
+            }
+          ],
+          "id": "LoIRdYF"
+        }
+      ],
+      "id": "IlHTC8n"
+    },
+    {
+      "name": "Cart System",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Add to Cart",
+
+          "id": "qLBkEjN"
+        },
+        {
+          "name": "View Cart",
+
+          "id": "CF9u3iV"
+        },
+        {
+          "name": "Edit Cart",
+
+          "id": "EPE3Eel"
+        },
+        {
+          "name": "Proceed to Checkout",
+
+          "id": "kZDqScw"
+        },
+        {
+          "name": "Save for Later",
+
+          "id": "QhuddLZ"
+        },
+        {
+          "name": "Order Summary",
+
+          "id": "9yqlysP"
+        },
+        {
+          "name": "Continue Shopping",
+
+          "id": "GPbTBle"
+        }
+      ],
+      "id": "mp1qtl8"
+    },
+    {
+      "name": "Checkout Process",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Coupon system",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Coupon Creation",
+
+              "id": "nxhE9at"
+            },
+            {
+              "name": "Coupon Management",
+
+              "id": "tMYMaTn"
+            },
+            {
+              "name": "Coupon Distribution",
+
+              "id": "NDJEGQj"
+            },
+            {
+              "name": "Coupon Tracking",
+
+              "id": "Kzfc4yl"
+            },
+            {
+              "name": "Coupon Types",
+
+              "childType": "checkBox",
+              "features": [
+                {
+                  "name": "Single-Use Coupons",
+
+                  "id": "Vu67hVe"
+                },
+                {
+                  "name": "Multi-Use",
+
+                  "id": "JkEchcN"
+                }
+              ],
+              "id": "Rtc5jIF"
+            }
+          ],
+          "id": "uit0y6g"
+        },
+        {
+          "name": "Payment Gateway",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Payment Processing",
+
+              "id": "XSfZaqG"
+            },
+            {
+              "name": "Payment Methods",
+
+              "childType": "radio",
+              "features": [
+                {
+                  "name": "COD",
+
+                  "id": "CMoLi6B"
+                },
+                {
+                  "name": "Third Party gateways",
+
+                  "childType": "radio",
+                  "features": [
+                    {
+                      "name": "RazorPay",
+
+                      "id": "6uaaJcP"
+                    },
+                    {
+                      "name": "Stripe",
+
+                      "id": "EBDHkMB"
+                    },
+                    {
+                      "name": "Instamojo",
+
+                      "id": "W6TIclH"
+                    },
+                    {
+                      "name": "Others",
+
+                      "id": "tTVFlHX"
+                    }
+                  ],
+                  "id": "a9fcKn9"
+                },
+                {
+                  "name": "Other Gateways",
+
+                  "childType": "checkBox",
+                  "features": [
+                    {
+                      "name": "Credit/Debit Cards",
+
+                      "id": "0Beg63l"
+                    },
+                    {
+                      "name": "Net Banking",
+
+                      "id": "Kg1l0wK"
+                    },
+                    {
+                      "name": "Paypal",
+
+                      "id": "QXdMbfC"
+                    },
+                    {
+                      "name": "Paytm",
+
+                      "id": "iZNi2fJ"
+                    },
+                    {
+                      "name": "GooglePay",
+
+                      "id": "4qYsnfG"
+                    },
+                    {
+                      "name": "PhonePay",
+
+                      "id": "Ak36IjM"
+                    }
+                  ],
+                  "id": "MujAqzq"
+                }
+              ],
+              "id": "Wdu6cG9"
+            }
+          ],
+          "id": "ooA3LXx"
+        }
+      ],
+      "id": "QucXmco"
+    },
+    {
+      "name": "Help/Support",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "FAQ and Help Guidelines",
+
+          "id": "HYR4n5M"
+        },
+        {
+          "name": "Live chat assistance",
+
+          "id": "5XMrP9s"
+        },
+        {
+          "name": "Chatbot",
+
+          "id": "Xp6Otzw"
+        }
+      ],
+      "id": "gYo3bti"
+    },
+    {
+      "name": "Shipping/Return System",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Shipping Summary",
+
+          "id": "ncFft3t"
+        },
+        {
+          "name": "Shipping Tracking",
+
+          "id": "qtSVDXq"
+        },
+        {
+          "name": "Shipping/Return Notifications",
+
+          "id": "J6yVdVX"
+        },
+        {
+          "name": "Return Process",
+
+          "id": "D3aRQVt"
+        },
+        {
+          "name": "Return Tracking",
+
+          "id": "gm7qyOZ"
+        },
+        {
+          "name": "Refund Processing",
+
+          "id": "ited2Yt"
+        }
+      ],
+      "id": "40TekEe"
+    },
+    {
+      "name": "About Us",
+
+      "id": "zCHDBWO"
+    },
+    {
+      "name": "Contact Us",
+
+      "id": "5TVSypk"
+    },
+    {
+      "name": "Newsletter",
+
+      "id": "YMRZ63y"
+    },
+    {
+      "name": "Privacy Policy",
+
+      "id": "kndbzT5"
+    },
+    {
+      "name": "Terms of Service",
+
+      "id": "hmSdgHk"
+    },
+    {
+      "name": "Footer",
+
+      "id": "7oYHFb6"
+    },
+    {
+      "name": "Account and profile",
+
+      "id": "1lx4PG7"
+    },
+    {
+      "name": "Addons",
+
+      "childType": "checkBox",
+      "features": [
+        {
+          "name": "Mobile App",
+
+          "childType": "checkBox",
+          "features": [
+            {
+              "name": "Android",
+
+              "id": "UbBdtgM"
+            },
+            {
+              "name": "IOS",
+
+              "id": "O6ukJBk"
+            },
+            {
+              "name": "Hybrid",
+
+              "id": "fLjzkJ0"
+            }
+          ],
+          "id": "j1DCt0X"
+        },
+        {
+          "name": "Personal Wallet",
+
+          "id": "IdS4L4g"
+        },
+        {
+          "name": "Google Analytics",
+
+          "id": "ADbrmb9"
+        },
+        {
+          "name": "Multi-Currency Support",
+
+          "id": "kjNaEJG"
+        }
+      ],
+      "id": "J51IHWC"
+    }
+  ]
+}

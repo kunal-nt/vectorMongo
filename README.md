@@ -22,11 +22,13 @@ A Node.js chatbot MVP built with Express and OpenAI, featuring streaming respons
 ### Installation
 
 1. **Clone or navigate to the project directory**
+
    ```bash
    cd nodejs-chatbot
    ```
 
 2. **Install Dependencies**
+
    ```bash
    npm install
    ```
@@ -39,13 +41,15 @@ A Node.js chatbot MVP built with Express and OpenAI, featuring streaming respons
      ```
 
 4. **Run the Application**
-   
+
    For development (with auto-restart):
+
    ```bash
    npm run dev
    ```
-   
+
    For production:
+
    ```bash
    npm start
    ```
@@ -98,6 +102,7 @@ nodejs-chatbot/
 ## Key Components
 
 ### LongChainChatbot Class (`Chatbot.js`)
+
 - **Initialization**: Sets up OpenAI client and conversation memory
 - **getResponse()**: Standard response generation
 - **getStreamingResponse()**: Streaming response for real-time chat
@@ -106,6 +111,7 @@ nodejs-chatbot/
 - **getMemoryLength()**: Get number of messages in memory
 
 ### Express Server (`server.js`)
+
 - **Session Management**: UUID-based session handling
 - **Streaming Support**: Server-sent events for real-time responses
 - **CORS Support**: Cross-origin resource sharing
@@ -113,6 +119,7 @@ nodejs-chatbot/
 - **Static File Serving**: Serves frontend files
 
 ### Frontend (`public/`)
+
 - **Responsive Design**: Mobile-friendly interface
 - **Real-time Streaming**: Live message updates
 - **Session Persistence**: Maintains chat state
@@ -121,24 +128,30 @@ nodejs-chatbot/
 ## Customization
 
 ### Model Configuration
+
 Edit the OpenAI model settings in `Chatbot.js`:
+
 ```javascript
 const completion = await this.openai.chat.completions.create({
-    model: 'gpt-4',  // Change model
-    temperature: 0.5,  // Adjust creativity
-    max_tokens: 2000,  // Adjust response length
-    // ... other options
+  model: 'gpt-4', // Change model
+  temperature: 0.5, // Adjust creativity
+  max_tokens: 2000, // Adjust response length
+  // ... other options
 });
 ```
 
 ### Server Configuration
+
 Modify server settings in `server.js`:
+
 ```javascript
-const PORT = process.env.PORT || 3000;  // Change default port
+const PORT = process.env.PORT || 3000; // Change default port
 ```
 
 ### Frontend Styling
+
 Customize the appearance in `public/styles.css`:
+
 - Color scheme
 - Layout dimensions
 - Typography
@@ -146,10 +159,10 @@ Customize the appearance in `public/styles.css`:
 
 ## Environment Variables
 
-| Variable | Description | Required | Default |
-|----------|-------------|----------|---------|
-| `OPENAI_API_KEY` | Your OpenAI API key | Yes | - |
-| `PORT` | Server port | No | 3000 |
+| Variable         | Description         | Required | Default |
+| ---------------- | ------------------- | -------- | ------- |
+| `OPENAI_API_KEY` | Your OpenAI API key | Yes      | -       |
+| `PORT`           | Server port         | No       | 3000    |
 
 ## Troubleshooting
 
@@ -178,6 +191,7 @@ Customize the appearance in `public/styles.css`:
 ### Debug Mode
 
 Enable debug logging by setting:
+
 ```bash
 DEBUG=* npm start
 ```
@@ -193,6 +207,7 @@ DEBUG=* npm start
 ### Testing
 
 Test the API endpoints using curl:
+
 ```bash
 # Health check
 curl http://localhost:3000/api/health
@@ -237,15 +252,15 @@ This MVP provides a solid foundation. Consider adding:
 
 ## Comparison with Python Version
 
-| Feature | Python (Streamlit) | Node.js (Express) |
-|---------|-------------------|-------------------|
-| Framework | Streamlit | Express.js |
-| Frontend | Built-in Streamlit UI | Custom HTML/CSS/JS |
-| Streaming | Streamlit streaming | Server-Sent Events |
-| Session Management | Streamlit session state | UUID-based sessions |
-| Deployment | Streamlit Cloud | Any Node.js hosting |
-| Customization | Limited by Streamlit | Full control |
-| Performance | Good for prototyping | Better for production |
+| Feature            | Python (Streamlit)      | Node.js (Express)     |
+| ------------------ | ----------------------- | --------------------- |
+| Framework          | Streamlit               | Express.js            |
+| Frontend           | Built-in Streamlit UI   | Custom HTML/CSS/JS    |
+| Streaming          | Streamlit streaming     | Server-Sent Events    |
+| Session Management | Streamlit session state | UUID-based sessions   |
+| Deployment         | Streamlit Cloud         | Any Node.js hosting   |
+| Customization      | Limited by Streamlit    | Full control          |
+| Performance        | Good for prototyping    | Better for production |
 
 ## License
 
@@ -262,13 +277,8 @@ MIT License - feel free to use and modify as needed.
 ## Support
 
 For issues and questions:
+
 1. Check the troubleshooting section
 2. Review server logs
 3. Test API endpoints directly
 4. Check OpenAI API status
-
-
-
-
-
-
