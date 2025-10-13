@@ -137,6 +137,14 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+app.get('/api/test', async (req, res) => {
+  console.log(' Calling /api/test');
+  const chatbot = getChatbotForSession(req.params.sessionId);
+
+  const response = await chatbot.getSingleResponse();
+  res.json({ response });
+});
+
 // Error handling middleware
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err);

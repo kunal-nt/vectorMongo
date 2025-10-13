@@ -62,8 +62,10 @@ export class LongChainChatbot {
 
       // 1️⃣ Check for ecomm keywords
       const ecommKeywords = ['ecomm', 'e-commerce', 'shop', 'product', 'cart', 'checkout'];
-      const isEcomm = ecommKeywords.some((kw) => userInput.toLowerCase().includes(kw));
+      let isEcomm = ecommKeywords.some((kw) => userInput.toLowerCase().includes(kw));
+      isEcomm = true;
       console.log({ isEcomm });
+
       // Fetch All the Data From Mongo
       // make parent to child From [Normal to DeCentreal]
       // change prmot in the to tell data
@@ -76,10 +78,73 @@ export class LongChainChatbot {
       let userQuery = userInput;
 
       const template = `
+You are an AI assistant that analyzes a large JSON dataset of e-commerce platform features.
+
+JSON Data:
+{featuresJSON}
+
+Task: From this dataset, extract the **pathName** and **pathId** of all features required to build a basic e-commerce website.
+
+---
+
+### Dataset Description
+Each JSON entry represents an e-commerce feature with these keys:
+- **id** → Unique identifier for the feature.
+- **name** → The display title (e.g., "Add to Cart", "Checkout").
+- **pathName** → The hierarchical or functional path of the feature (e.g., "User > Authentication > Login").
+- **pathId** → A unique internal mapping ID corresponding to that path.
+
+**Feature IDs** indicate distinct platform modules (for example: “Cart Management”, “Product Listing”, “Checkout Flow”).
+
+---
+
+### Instructions
+1. The JSON data can be large — analyze it efficiently without summarizing or rewriting it.
+2. Identify only the features related to **basic e-commerce functionalities**, such as:
+   - Product browsing and details  
+   - Shopping cart  
+   - Checkout and payments  
+   - User login / signup  
+   - Order summary  
+3. Match features semantically — not just by keyword.
+4. Do **not** modify, infer, or add features that don’t exist in the dataset.
+5. If no relevant match is found, return an empty array \`[]\`.
+
+---
+
+### Output Format
+Return **only** the matching feature paths as a valid JSON array:
+
+\`\`\`json
+[
+  { "pathName": "", "pathId": "" }
+]
+\`\`\`
+
+No explanations, no text — just the JSON array.
+
+---
+
+### Example
+If relevant features exist such as “Cart”, “Checkout”, or “Login”, the output might look like:
+
+\`\`\`json
+[
+  { "pathName": "Cart > Add to Cart", "pathId": "12345" },
+  { "pathName": "Checkout > Payment", "pathId": "56789" }
+]
+\`\`\`
+
+Goal: Efficiently extract the **core e-commerce feature paths** (\`pathName\`, \`pathId\`) needed to build a basic online store.
+`;
+
+      const template2 = `
 You are an assistant that helps fetch e-commerce platform features from JSON data.
 
 JSON data:
 {featuresJSON}
+
+
 
 User Query: "{userQuery}"
 
@@ -92,6 +157,8 @@ Instructions:
       // 2️⃣ System message
       const systemContent = isEcomm ? template : 'You are a helpful AI assistant.';
 
+      console.log({ systemContent });
+
       //      const systemContent = isEcomm
       // ? `You are a helpful AI assistant. List all  e-commerce features needed to make from the following features: ${featureResults.join(', ')}`
       // : 'You are a helpful AI assistant.';
@@ -103,7 +170,7 @@ Instructions:
         model: 'gpt-4o',
         messages,
         temperature: 0,
-        max_tokens: 1000,
+        // max_tokens: 1000,
         stream: true,
       });
 
@@ -184,6 +251,51 @@ Instructions:
   /** 📏 Memory length */
   getMemoryLength() {
     return this.memory.length;
+  }
+
+  async getSingleResponse() {
+    await this.initDB();
+
+    let featureResults = await this.getAllData();
+    let featuresJSON = JSON.stringify(featureResults);
+
+    console.log('🧠 getSingleResponse');
+
+    // console.table(featureResults.slice(10, 14));
+    const prompt = `
+You are an AI assistant that analyzes a large JSON dataset of e-commerce platform features.
+
+JSON Data:
+${featuresJSON}
+
+Task: From this dataset, extract the pathName and pathId of all features required to build a basic e-commerce website.
+
+Instructions:
+- Focus on features related to product listing, cart, checkout, payments, login, and order summary.
+- Match semantically, not just by keywords.
+- Return only a JSON array in this format:
+[
+  { "pathName": "", "pathId": "" }
+]
+- If no relevant match is found, return [].
+`;
+
+    try {
+      const response = await this.openai.completions.create({
+        model: 'gpt-4o-mini', // or "gpt-4o"
+        prompt: prompt,
+        temperature: 0.3,
+        max_tokens: 800,
+      });
+
+      const result = response.choices[0].text.trim();
+      console.log('🧠 result');
+      console.log(result);
+      return result;
+    } catch (error) {
+      console.error('OpenAI Error:', error);
+      return 'Error processing your request.';
+    }
   }
 }
 
