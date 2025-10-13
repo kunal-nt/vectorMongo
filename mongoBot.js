@@ -261,18 +261,19 @@ Instructions:
 
     console.log('🧠 getSingleResponse');
 
-    // console.table(featureResults.slice(10, 14));
+    console.table(featureResults.slice(10, 14));
+    console.log('\n\n');
     const prompt = `
 You are an AI assistant that analyzes a large JSON dataset of e-commerce platform features.
 
 JSON Data:
 ${featuresJSON}
 
-Task: From this dataset, extract the pathName and pathId of all features required to build a basic e-commerce website.
+Task: From this dataset, extract the pathName and pathId of all features required to build a  e-commerce website.
 
 Instructions:
-- Focus on features related to product listing, cart, checkout, payments, login, and order summary.
-- Match semantically, not just by keywords.
+
+- Search Logically For making a e-commerce website .
 - Return only a JSON array in this format:
 [
   { "pathName": "", "pathId": "" }
@@ -280,12 +281,31 @@ Instructions:
 - If no relevant match is found, return [].
 `;
 
+    const prompt2 = `
+You are an AI assistant that analyzes a large JSON dataset of e-commerce platform features.
+
+JSON Data:
+${featuresJSON}
+
+Task: From this dataset, extract the pathName and pathId of relevant features required to build a only product catalog page of e-commerce website.
+
+Instructions:
+
+- Return only a JSON array in this format:
+[
+  { "pathName": "", "pathId": "" }
+]
+- If no relevant match is found, return [].
+
+  `;
+
+    //
+
     try {
       const response = await this.openai.completions.create({
         model: 'gpt-4o-mini', // or "gpt-4o"
         prompt: prompt,
-        temperature: 0.3,
-        max_tokens: 800,
+        max_tokens: 2000,
       });
 
       const result = response.choices[0].text.trim();
