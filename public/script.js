@@ -2,6 +2,7 @@ class ChatbotApp {
   constructor() {
     this.sessionId = null;
     this.isStreaming = false;
+    this.currentMode = 'general';
     this.initializeElements();
     this.initializeEventListeners();
     this.initializeSession();
@@ -13,13 +14,20 @@ class ChatbotApp {
     this.messageInput = document.getElementById('messageInput');
     this.sendBtn = document.getElementById('sendBtn');
     this.clearBtn = document.getElementById('clearBtn');
+    this.quotationBtn = document.getElementById('quotationBtn');
+    this.generalBtn = document.getElementById('generalBtn');
     this.memoryCount = document.getElementById('memoryCount');
     this.status = document.getElementById('status');
+    this.quotationInfo = document.getElementById('quotationInfo');
+    this.quotationPhase = document.getElementById('quotationPhase');
+    this.quotationProgress = document.getElementById('quotationProgress');
   }
 
   initializeEventListeners() {
     this.sendBtn.addEventListener('click', () => this.sendMessage());
     this.clearBtn.addEventListener('click', () => this.clearConversation());
+    this.quotationBtn.addEventListener('click', () => this.startQuotation());
+    this.generalBtn.addEventListener('click', () => this.endQuotation());
 
     this.messageInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter' && !e.shiftKey) {
@@ -121,6 +129,9 @@ class ChatbotApp {
       this.isStreaming = false;
       this.enableInput();
       this.updateMemoryCount();
+      if (this.currentMode === 'quotation') {
+        this.updateQuotationStatus();
+      }
     }
   }
 
@@ -240,6 +251,97 @@ class ChatbotApp {
       }
     } catch (error) {
       console.error('Memory count error:', error);
+    }
+  }
+
+  async startQuotation() {
+    if (!this.sessionId) return;
+
+    try {
+      const response = await fetch(`/api/quotation/start/${this.sessionId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (response.ok) {
+        this.currentMode = 'quotation';
+        this.quotationBtn.style.display = 'none';
+        this.generalBtn.style.display = 'block';
+        this.quotationInfo.style.display = 'block';
+        
+        // Add welcome message for quotation
+        this.addMessage('assistant', 'Welcome! I\'m here to help you create a custom quotation for your e-commerce platform. Let\'s start by understanding your business requirements. What type of business are you running, and what are your main goals for the platform?');
+        
+        this.updateQuotationStatus();
+      } else {
+        throw new Error('Failed to start quotation mode');
+      }
+    } catch (error) {
+      console.error('Start quotation error:', error);
+      this.addMessage('assistant', `Error starting quotation: ${error.message}`);
+    }
+  }
+
+  async endQuotation() {
+    if (!this.sessionId) return;
+
+    try {
+      const response = await fetch(`/api/quotation/end/${this.sessionId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (response.ok) {
+        this.currentMode = 'general';
+        this.quotationBtn.style.display = 'block';
+        this.generalBtn.style.display = 'none';
+        this.quotationInfo.style.display = 'none';
+        
+        this.addMessage('assistant', 'Switched back to general chat mode. How can I help you?');
+      } else {
+        throw new Error('Failed to end quotation mode');
+      }
+    } catch (error) {
+      console.error('End quotation error:', error);
+      this.addMessage('assistant', `Error ending quotation: ${error.message}`);
+    }
+  }
+
+  async updateQuotationStatus() {
+    if (!this.sessionId || this.currentMode !== 'quotation') return;
+
+    try {
+      const response = await fetch(`/api/quotation/status/${this.sessionId}`);
+      if (response.ok) {
+        const data = await response.json();
+        const status = data.quotationStatus;
+        
+        // Update phase display
+        const phaseMap = {
+          'gathering': 'Gathering Requirements',
+          'clarifying': 'Clarifying Details',
+          'finalizing': 'Generating Quotation',
+          'completed': 'Quotation Complete'
+        };
+        
+        this.quotationPhase.textContent = `Phase: ${phaseMap[status.phase] || status.phase}`;
+        
+        // Update progress
+        const progressMap = {
+          'gathering': 25,
+          'clarifying': 50,
+          'finalizing': 75,
+          'completed': 100
+        };
+        
+        this.quotationProgress.textContent = `Progress: ${progressMap[status.phase] || 0}%`;
+      }
+    } catch (error) {
+      console.error('Quotation status error:', error);
     }
   }
 }

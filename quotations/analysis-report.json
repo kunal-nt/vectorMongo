@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2025-10-13T11:07:52.260Z",
+  "summary": {
+    "totalQuotations": 11,
+    "averageFeatures": 1,
+    "dateRange": "13/10/2025 - 13/10/2025"
+  },
+  "businessTypes": {
+    "clothing store": 1,
+    "Single Vendor": 1
+  },
+  "featureFrequency": {
+    "Platform Preference": 1,
+    "Checkout Process": 1
+  },
+  "quotations": [
+    {
+      "id": "QUO_1760352130856",
+      "businessType": "clothing store",
+      "featuresCount": 2,
+      "confidence": 0.9,
+      "generatedAt": "2025-10-13T10:42:10.856Z"
+    },
+    {
+      "id": "QUO_1760352395979",
+      "businessType": "Single Vendor",
+      "featuresCount": 0,
+      "confidence": 0.8,
+      "generatedAt": "2025-10-13T10:46:35.979Z"
+    }
+  ]
+}

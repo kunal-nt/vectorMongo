@@ -1,0 +1,24 @@
+{
+  "quotationId": "QUO_1761726578535",
+  "customerRequirements": {
+    "businessType": "e-commerce",
+    "scale": "small",
+    "requiredFeatures": [
+      "Single Vendor",
+      "CMS Panel For Admin",
+      "COD"
+    ],
+    "preferences": {
+      "Platform Preference": "Single Vendor",
+      "Payment Methods": "COD"
+    },
+    "needsClarification": [
+      "Do you require any additional features beyond the single vendor platform and COD payment mode?",
+      "What is the expected number of products or categories you plan to manage?"
+    ],
+    "confidence": 0.8
+  },
+  "generatedAt": "2025-10-29T08:29:38.535Z",
+  "status": "completed",
+  "version": "1.0"
+}

@@ -128,6 +128,41 @@ app.get('/api/memory/:sessionId', (req, res) => {
   });
 });
 
+// Get quotation status
+app.get('/api/quotation/status/:sessionId', (req, res) => {
+  const { sessionId } = req.params;
+  const chatbot = getChatbotForSession(sessionId);
+
+  res.json(chatbot.getQuotationStatus());
+});
+
+// Switch to quotation mode
+app.post('/api/quotation/start/:sessionId', (req, res) => {
+  const { sessionId } = req.params;
+  const chatbot = getChatbotForSession(sessionId);
+  
+  chatbot.switchToQuotationMode();
+  res.json({ message: 'Switched to quotation mode', mode: 'quotation' });
+});
+
+// Switch to general mode
+app.post('/api/quotation/end/:sessionId', (req, res) => {
+  const { sessionId } = req.params;
+  const chatbot = getChatbotForSession(sessionId);
+  
+  chatbot.switchToGeneralMode();
+  res.json({ message: 'Switched to general mode', mode: 'general' });
+});
+
+// Reset quotation
+app.post('/api/quotation/reset/:sessionId', (req, res) => {
+  const { sessionId } = req.params;
+  const chatbot = getChatbotForSession(sessionId);
+  
+  chatbot.quotationAssistant.resetQuotation();
+  res.json({ message: 'Quotation reset successfully' });
+});
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({

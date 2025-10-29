@@ -1,0 +1,24 @@
+{
+  "quotationId": "QUO_1760353649612",
+  "customerRequirements": {
+    "businessType": "ecommerce",
+    "scale": "small",
+    "requiredFeatures": [
+      "Single Vendor",
+      "CMS Panel For Admin",
+      "COD"
+    ],
+    "preferences": {
+      "Platform Preference": "Single Vendor",
+      "Payment Methods": "COD"
+    },
+    "needsClarification": [
+      "Do you require any specific features for the clothing store such as size or color filters?",
+      "Are there any additional payment methods you would like to support besides COD?"
+    ],
+    "confidence": 0.8
+  },
+  "generatedAt": "2025-10-13T11:07:29.612Z",
+  "status": "completed",
+  "version": "1.0"
+}

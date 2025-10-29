@@ -1,0 +1,33 @@
+{
+  "score": 100,
+  "stats": {
+    "totalFeatures": 101,
+    "validFeatures": 101,
+    "invalidFeatures": 0,
+    "missingIds": 0,
+    "wrongIds": 0,
+    "wrongNames": 0,
+    "hierarchyErrors": 0
+  },
+  "errors": [],
+  "warnings": [
+    {
+      "type": "RADIO_TYPE",
+      "severity": "WARNING",
+      "feature": "Pagination",
+      "parent": "Products Catalog Page",
+      "message": "Feature \"Pagination\" is radio type but has 3 children selected",
+      "suggestion": "Radio type should typically have only one option selected"
+    },
+    {
+      "type": "RADIO_TYPE",
+      "severity": "WARNING",
+      "feature": "Customer Reviews",
+      "parent": "Reviews and Rating",
+      "message": "Feature \"Customer Reviews\" is radio type but has 2 children selected",
+      "suggestion": "Radio type should typically have only one option selected"
+    }
+  ],
+  "isValid": true,
+  "isPerfect": false
+}

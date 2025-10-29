@@ -324,3 +324,46 @@ header p {
 .chat-messages::-webkit-scrollbar-thumb:hover {
   background: #a8a8a8;
 }
+
+/* Quotation info styles */
+.quotation-info {
+  margin-bottom: 25px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.quotation-info h3 {
+  margin-bottom: 10px;
+  color: #495057;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#quotationPhase,
+#quotationProgress {
+  font-size: 14px;
+  color: #6c757d;
+  margin-bottom: 5px;
+  padding: 5px 0;
+}
+
+#quotationPhase {
+  font-weight: 600;
+  color: #007bff;
+}
+
+#quotationProgress {
+  font-weight: 500;
+}
+
+/* Button spacing */
+.controls .btn {
+  margin-bottom: 10px;
+}
+
+.controls .btn:last-child {
+  margin-bottom: 0;
+}

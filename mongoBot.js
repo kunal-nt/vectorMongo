@@ -2,6 +2,7 @@
 import { MongoClient } from 'mongodb';
 import OpenAI from 'openai';
 import { OpenAIEmbeddings } from '@langchain/openai';
+import QuotationAssistant from './quotationAssistant.js';
 import 'dotenv/config';
 
 /**
@@ -25,8 +26,11 @@ export class LongChainChatbot {
   constructor() {
     this.openai = new OpenAI({ apiKey: OPENAI_KEY });
     this.memory = [];
-
     this.client = new MongoClient(MONGO_URI);
+    
+    // Initialize quotation assistant
+    this.quotationAssistant = new QuotationAssistant();
+    this.mode = 'general'; // 'general' or 'quotation'
   }
 
   /** 🔌 Connect to MongoDB */
@@ -55,46 +59,53 @@ export class LongChainChatbot {
     }
   }
 
-  /** 🔥 Stream GPT-4o responses with ecomm feature lookup */
+  /** 🔥 Stream GPT-4o responses with quotation assistance */
   async *getStreamingResponse(userInput) {
     try {
+      // Check if user wants to start quotation mode
+      const quotationKeywords = ['quotation', 'quote', 'pricing', 'cost', 'estimate', 'build me', 'create', 'platform'];
+      const isQuotationRequest = quotationKeywords.some((kw) => userInput.toLowerCase().includes(kw));
+      
+      if (isQuotationRequest || this.mode === 'quotation') {
+        this.mode = 'quotation';
+        // Use quotation assistant
+        for await (const chunk of this.quotationAssistant.getQuotationResponse(userInput)) {
+          yield chunk;
+        }
+        return;
+      }
+
+      // Original e-commerce feature lookup logic
       this.memory.push({ role: 'user', content: userInput });
 
       // 1️⃣ Check for ecomm keywords
-      const ecommKeywords = ['ecomm', 'e-commerce', 'shop', 'product', 'cart', 'checkout'];
+      const ecommKeywords = ['ecomm', 'e-commerce', 'shop', 'product', 'cart', 'checkout',
+        'commerce site', 'ecommerce site', 'ecommerce platform', 'ecommerce website', 'ecommerce store', 'ecommerce shop', 'ecommerce cart', 'ecommerce checkout',
+        'ecommerce platform', 'ecommerce website', 'ecommerce store', 'ecommerce shop', 'ecommerce cart', 'ecommerce checkout',
+      ];
       const isEcomm = ecommKeywords.some((kw) => userInput.toLowerCase().includes(kw));
       console.log({ isEcomm });
-      // Fetch All the Data From Mongo
-      // make parent to child From [Normal to DeCentreal]
-      // change prmot in the to tell data
-
-      //  1. Explain Data Set  , Explain each colume of  JSon , Expain FeatureIds
-      //  2. Ask fro Basic Ecom From Features Ids from the dataset  I have Provided
 
       let featureResults = await this.getAllData();
       let featuresJSON = JSON.stringify(featureResults);
       let userQuery = userInput;
 
       const template = `
-You are an assistant that helps fetch e-commerce platform features from JSON data.
+        You are an assistant that helps fetch e-commerce platform features from JSON data.
 
-JSON data:
-{featuresJSON}
+        JSON data:
+        {featuresJSON}
 
-User Query: "{userQuery}"
+        User Query: "{userQuery}"
 
-Instructions:
-1. Identify all features from the JSON that match the user's query.
-2. Return results only as a JSON array of objects with this structure: id, name, pathName, pathId.
-3. Do not add or modify any features, only select matching ones.
-4. If no match is found, return an empty array.
-`;
+        Instructions:
+        1. Identify all features from the JSON that match the user's query.
+        2. Return results only as a JSON array of objects with this structure: id, name, pathName, pathId.
+        3. Do not add or modify any features, only select matching ones.
+        4. If no match is found, return an empty array.`;
+
       // 2️⃣ System message
       const systemContent = isEcomm ? template : 'You are a helpful AI assistant.';
-
-      //      const systemContent = isEcomm
-      // ? `You are a helpful AI assistant. List all  e-commerce features needed to make from the following features: ${featureResults.join(', ')}`
-      // : 'You are a helpful AI assistant.';
 
       const messages = [{ role: 'system', content: systemContent }, ...this.memory];
 
@@ -115,11 +126,6 @@ Instructions:
           yield content;
         }
       }
-
-      // 4️⃣ Append ecomm results
-      // if (featureResults) {
-      //   fullResponse += `\n\n📝 Feature Results:\nHuman-Readable: ${featureResults.humanReadable.join(' | ')}\nMachine-Readable: ${featureResults.machineReadable.join(' | ')}`;
-      // }
 
       console.log('🧩 fullResponse');
       console.log(fullResponse);
@@ -174,6 +180,8 @@ Instructions:
   /** 🗑 Clear chat memory */
   clearMemory() {
     this.memory = [];
+    this.quotationAssistant.clearMemory();
+    this.mode = 'general';
   }
 
   /** 🧠 Get memory */
@@ -184,6 +192,25 @@ Instructions:
   /** 📏 Memory length */
   getMemoryLength() {
     return this.memory.length;
+  }
+
+  /** 🎯 Get quotation status */
+  getQuotationStatus() {
+    return {
+      mode: this.mode,
+      quotationStatus: this.quotationAssistant.getQuotationStatus()
+    };
+  }
+
+  /** 🔄 Switch to quotation mode */
+  switchToQuotationMode() {
+    this.mode = 'quotation';
+    this.quotationAssistant.resetQuotation();
+  }
+
+  /** 🔄 Switch to general mode */
+  switchToGeneralMode() {
+    this.mode = 'general';
   }
 }
 
