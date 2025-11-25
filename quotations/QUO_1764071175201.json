@@ -1,0 +1,250 @@
+{
+  "features": [
+    {
+      "name": "Platform Preference",
+      "id": "SyNjOiS",
+      "features": [
+        {
+          "name": "Single Vendor",
+          "id": "iRILsH9",
+          "features": [
+            {
+              "name": "CMS Panel For Admin",
+              "id": "aed4QfY"
+            }
+          ],
+          "childType": "radio"
+        }
+      ],
+      "childType": "radio"
+    },
+    {
+      "name": "User Registration and Authentication",
+      "id": "s7A6YK6",
+      "features": [
+        {
+          "name": "Login/Signup page",
+          "id": "U9WURev",
+          "features": [
+            {
+              "name": "Manual login with email verification",
+              "id": "ciPH1W5"
+            },
+            {
+              "name": "Manual login with number verification",
+              "id": "GDQJ4EX"
+            },
+            {
+              "name": "Google login",
+              "id": "yyKJZRt"
+            },
+            {
+              "name": "Reset Password by phone/email",
+              "id": "6Y0fU1A"
+            }
+          ],
+          "childType": "checkBox"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "Home Page/Landing Page",
+      "id": "P97lKkr",
+      "features": [
+        {
+          "name": "Top Banner and content Segment",
+          "id": "Zr5MmYa",
+          "features": [
+            {
+              "name": "Dynamic",
+              "id": "b23KoW9"
+            }
+          ],
+          "childType": "checkBox"
+        },
+        {
+          "name": "Best Product Segment",
+          "id": "zVrOReP"
+        },
+        {
+          "name": "Most Recommended Segment",
+          "id": "zmP6lU5"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "Search bar",
+      "id": "O8tGFby",
+      "features": [
+        {
+          "name": "Generic search",
+          "id": "LJU9iIw"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "Header",
+      "id": "8sovoEH"
+    },
+    {
+      "name": "Menu Bar",
+      "id": "WYjVYDA"
+    },
+    {
+      "name": "Category Selection",
+      "id": "5OEnycg",
+      "features": [
+        {
+          "name": "Subcategories",
+          "id": "RMZn3K0"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "Products Catalog Page",
+      "id": "W6AdEhN",
+      "features": [
+        {
+          "name": "Product Listing",
+          "id": "lsu3H9Q"
+        },
+        {
+          "name": "Filtering and Sorting",
+          "id": "hEETgAj",
+          "features": [
+            {
+              "name": "Price",
+              "id": "9A7xvqp"
+            },
+            {
+              "name": "Best-Selling",
+              "id": "DsWuhat"
+            }
+          ],
+          "childType": "checkBox"
+        },
+        {
+          "name": "Pagination",
+          "id": "hUGFw1W",
+          "features": [
+            {
+              "name": "Infinite Scrolling",
+              "id": "ijhTuaK"
+            }
+          ],
+          "childType": "radio"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "Product View Page",
+      "id": "IlHTC8n",
+      "features": [
+        {
+          "name": "Product Info",
+          "id": "v8hH95p"
+        },
+        {
+          "name": "Reviews and Rating",
+          "id": "LoIRdYF",
+          "features": [
+            {
+              "name": "Review and Rating preview",
+              "id": "qNethZ6"
+            },
+            {
+              "name": "Customer Reviews",
+              "id": "o7lXceZ",
+              "features": [
+                {
+                  "name": "Text based",
+                  "id": "pFJfHm8"
+                }
+              ],
+              "childType": "radio"
+            },
+            {
+              "name": "Star Ratings",
+              "id": "BcN099V"
+            }
+          ],
+          "childType": "checkBox"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "Cart System",
+      "id": "mp1qtl8",
+      "features": [
+        {
+          "name": "Add to Cart",
+          "id": "qLBkEjN"
+        },
+        {
+          "name": "Proceed to Checkout",
+          "id": "kZDqScw"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "Checkout Process",
+      "id": "QucXmco",
+      "features": [
+        {
+          "name": "Payment Gateway",
+          "id": "ooA3LXx",
+          "features": [
+            {
+              "name": "Payment Processing",
+              "id": "XSfZaqG"
+            }
+          ],
+          "childType": "checkBox"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "Help/Support",
+      "id": "gYo3bti",
+      "features": [
+        {
+          "name": "FAQ and Help Guidelines",
+          "id": "HYR4n5M"
+        }
+      ],
+      "childType": "checkBox"
+    },
+    {
+      "name": "About Us",
+      "id": "zCHDBWO"
+    },
+    {
+      "name": "Contact Us",
+      "id": "5TVSypk"
+    },
+    {
+      "name": "Privacy Policy",
+      "id": "kndbzT5"
+    },
+    {
+      "name": "Terms of Service",
+      "id": "hmSdgHk"
+    },
+    {
+      "name": "Footer",
+      "id": "7oYHFb6"
+    },
+    {
+      "name": "Account and profile",
+      "id": "1lx4PG7"
+    }
+  ]
+}

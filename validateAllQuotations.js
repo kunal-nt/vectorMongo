@@ -117,3 +117,12 @@ validateAllQuotations().catch(console.error);
 
 
 
+
+
+
+
+
+
+
+
+

@@ -94,9 +94,9 @@ export class LongChainChatbot {
         You are an assistant that helps fetch e-commerce platform features from JSON data.
 
         JSON data:
-        {featuresJSON}
+        ${featuresJSON}
 
-        User Query: "{userQuery}"
+        User Query: "${userQuery}"
 
         Instructions:
         1. Identify all features from the JSON that match the user's query.

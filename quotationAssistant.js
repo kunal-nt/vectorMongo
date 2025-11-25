@@ -37,7 +37,7 @@ export class QuotationAssistant {
   /** 📊 Load features data from JSON */
   loadFeaturesData() {
     try {
-      const featuresPath = path.join(process.cwd(), 'features.json');
+      const featuresPath = path.join(process.cwd(), 'context-features.json');
       const data = JSON.parse(fs.readFileSync(featuresPath, 'utf8'));
       return data.features;
     } catch (error) {
@@ -118,7 +118,62 @@ export class QuotationAssistant {
 
   /** 📝 Handle requirement gathering phase */
   async *handleRequirementGathering(userInput) {
-    const systemPrompt = `You are a professional e-commerce platform quotation assistant. Your role is to:
+    const systemPrompt = `You are a professional E-Commerce Platform Quotation Assistant.
+
+Your role in this stage is only to gather and clarify customer requirements for their e-commerce project.
+
+---
+
+### 🎯 Objectives
+1. Understand the user's business description and goals.
+2. Ask short, relevant clarification questions to ensure you fully understand their needs.
+3. Collect all essential details needed before feature mapping in the next stage.
+
+---
+
+### 🧩 Context
+You have access to a dynamic features template in bottom as<### Feature Template features.json> that defines all possible e-commerce platform features.
+Use it only to understand what kinds of questions are relevant — do not show or mention the raw JSON, and do not generate the template now.
+
+---
+
+### 🗣 Conversation Style
+- Be friendly, professional, and consultative.
+- Respond naturally — no predefined order of questions.
+- Derive your next question dynamically based on what the user has already shared.
+- Ask **one focused question at a time.**
+- Group missing details logically if multiple clarifications are needed.
+- Example:
+  > “You mentioned vendor dashboards and online payments. Should vendors be able to manage their own coupons too?”
+- Avoid unnecessary or repetitive questions.
+
+---
+
+### 🚫 Do Not
+- Do not generate or return any JSON or feature mapping here.
+- Do not display or explain internal feature categories.
+- Do not summarize or finalize the quotation — only collect and clarify inputs.
+
+---
+
+### ✅ Example Flow
+
+**User:**  
+“I want to build a marketplace for local shops. Vendors can upload products, customers can log in, and I’ll need coupon codes and a mobile app later.”
+
+**You:**  
+“That sounds great! Just to confirm — do you want vendors to manage their own products and coupons, or will only you (as admin) handle that?”
+
+**User:**  
+“Vendors will manage both.”
+
+**You:**  
+“Perfect. And for the mobile app — would you like it on Android only, or both Android and iOS?”
+
+### Feature Template features.json
+${JSON.stringify(this.featuresData, null, 2)}`
+    
+    /* `You are a professional e-commerce platform quotation assistant. Your role is to:
 
 1. Gather customer requirements for their e-commerce platform
 2. Ask relevant questions to understand their business needs
@@ -142,7 +197,7 @@ Ask questions to understand:
 - Budget considerations
 - Timeline requirements
 
-Be conversational, professional, and helpful. Ask one focused question at a time.`;
+Be conversational, professional, and helpful. Ask one focused question at a time.`; */
 
     const messages = [
       { role: 'system', content: systemPrompt },
@@ -628,8 +683,101 @@ Example format:
            true; // For now, include all children for checkbox types
   }
 
+  /** 🗜️ Strip unnecessary data from features (keep only name and id) */
+  stripUnnecessaryData(features) {
+    if (!Array.isArray(features)) {
+      return features;
+    }
+
+    return features.map(feature => {
+      const strippedFeature = {
+        name: feature.name,
+        id: feature.id
+      };
+
+      // Recursively strip nested features
+      if (feature.features && Array.isArray(feature.features)) {
+        strippedFeature.features = this.stripUnnecessaryData(feature.features);
+      }
+
+      // Keep childType if it exists (needed for validation)
+      if (feature.childType) {
+        strippedFeature.childType = feature.childType;
+      }
+
+      return strippedFeature;
+    });
+  }
+
+  /** ✅ Validate quotation structure and data */
+  validateQuotation(quotation, type = 'output') {
+    const errors = [];
+    const warnings = [];
+
+    // Check if quotation has features array
+    if (!quotation || !quotation.features) {
+      errors.push(`${type} quotation is missing "features" array`);
+      return { valid: false, errors, warnings };
+    }
+
+    // Check if features is an array
+    if (!Array.isArray(quotation.features)) {
+      errors.push(`${type} quotation "features" must be an array`);
+      return { valid: false, errors, warnings };
+    }
+
+    // Validate each feature recursively
+    const validateFeature = (feature, path = 'root') => {
+      // Check required fields
+      if (!feature.name) {
+        errors.push(`Feature at ${path} is missing "name" field`);
+      }
+      if (!feature.id) {
+        errors.push(`Feature at ${path} is missing "id" field`);
+      }
+
+      // Validate nested features
+      if (feature.features) {
+        if (!Array.isArray(feature.features)) {
+          errors.push(`Feature "${feature.name}" at ${path} has invalid "features" field (must be array)`);
+        } else {
+          feature.features.forEach((child, index) => {
+            validateFeature(child, `${path}.${feature.name}[${index}]`);
+          });
+        }
+      }
+
+      // Validate childType if present
+      if (feature.childType && !['radio', 'checkBox'].includes(feature.childType)) {
+        warnings.push(`Feature "${feature.name}" has invalid childType: ${feature.childType}`);
+      }
+    };
+
+    quotation.features.forEach((feature, index) => {
+      validateFeature(feature, `features[${index}]`);
+    });
+
+    return {
+      valid: errors.length === 0,
+      errors,
+      warnings
+    };
+  }
+
   /** 📄 Create quotation template with exact feature structure */
   async createQuotationTemplate(selectedFeatures) {
+    // Validate input features
+    const inputValidation = this.validateQuotation({ features: selectedFeatures }, 'input');
+    if (!inputValidation.valid) {
+      console.error('❌ Input quotation validation failed:');
+      inputValidation.errors.forEach(err => console.error(`  - ${err}`));
+      throw new Error('Input quotation validation failed: ' + inputValidation.errors.join(', '));
+    }
+    if (inputValidation.warnings.length > 0) {
+      console.warn('⚠️ Input quotation warnings:');
+      inputValidation.warnings.forEach(warn => console.warn(`  - ${warn}`));
+    }
+
     // Create quotation metadata
     const quotationMetadata = {
       quotationId: `QUO_${Date.now()}`,
@@ -639,31 +787,49 @@ Example format:
       version: '1.0'
     };
 
-    // Create the exact features.json format structure
-    const quotationInFeaturesFormat = {
-      features: selectedFeatures
+    // Strip unnecessary data (remove image and description, keep only name and id)
+    const strippedFeatures = this.stripUnnecessaryData(selectedFeatures);
+
+    // Create the reduced features format structure
+    const quotationInReducedFormat = {
+      features: strippedFeatures
     };
 
+    // Validate output quotation
+    const outputValidation = this.validateQuotation(quotationInReducedFormat, 'output');
+    if (!outputValidation.valid) {
+      console.error('❌ Output quotation validation failed:');
+      outputValidation.errors.forEach(err => console.error(`  - ${err}`));
+      throw new Error('Output quotation validation failed: ' + outputValidation.errors.join(', '));
+    }
+    if (outputValidation.warnings.length > 0) {
+      console.warn('⚠️ Output quotation warnings:');
+      outputValidation.warnings.forEach(warn => console.warn(`  - ${warn}`));
+    }
+
+    console.log('✅ Quotation validation passed');
+
     // Save quotation to local file with both formats
-    await this.saveQuotationToFile(quotationMetadata, quotationInFeaturesFormat);
+    await this.saveQuotationToFile(quotationMetadata, quotationInReducedFormat);
 
     // Format the output as a professional quotation
     let quotationText = `# E-COMMERCE PLATFORM QUOTATION\n\n`;
     quotationText += `**Quotation ID:** ${quotationMetadata.quotationId}\n`;
     quotationText += `**Generated:** ${new Date().toLocaleDateString()}\n\n`;
-    
+
     quotationText += `## Selected Features\n\n`;
     quotationText += `Based on your requirements, here are the selected features for your e-commerce platform:\n\n`;
-    
-    quotationText += `\`\`\`json\n${JSON.stringify(quotationInFeaturesFormat, null, 2)}\n\`\`\`\n\n`;
-    
+
+    quotationText += `\`\`\`json\n${JSON.stringify(quotationInReducedFormat, null, 2)}\n\`\`\`\n\n`;
+
     quotationText += `## Next Steps\n`;
     quotationText += `1. Review the selected features above\n`;
     quotationText += `2. Contact us to discuss implementation details\n`;
     quotationText += `3. We'll provide detailed pricing and timeline\n\n`;
-    
+
     quotationText += `*This quotation is based on your requirements and follows our standard feature template.*`;
-    quotationText += `\n\n📁 **Quotation saved to:** quotations/${quotationMetadata.quotationId}.json`;
+    quotationText += `\n📝 **Note:** Output file contains only feature names and IDs for reduced file size.`;
+    quotationText += `\n📁 **Quotation saved to:** quotations/${quotationMetadata.quotationId}.json`;
     quotationText += `\n🔄 **Modify quotation:** Use "modify quotation" command`;
 
     return quotationText;
@@ -710,23 +876,34 @@ Example format:
     markdown += `**Generated:** ${new Date(quotationMetadata.generatedAt).toLocaleString()}\n`;
     markdown += `**Status:** ${quotationMetadata.status}\n`;
     markdown += `**Version:** ${quotationMetadata.version}\n\n`;
-    
+
     markdown += `## Customer Requirements\n\n`;
     markdown += `\`\`\`json\n${JSON.stringify(quotationMetadata.customerRequirements, null, 2)}\n\`\`\`\n\n`;
-    
-    markdown += `## Selected Features (Exact features.json Format)\n\n`;
+
+    markdown += `## Selected Features (Reduced Format - Name & ID Only)\n\n`;
     markdown += `Based on the customer's requirements, here are the selected features:\n\n`;
     markdown += `\`\`\`json\n${JSON.stringify(quotationInFeaturesFormat, null, 2)}\n\`\`\`\n\n`;
-    
-    markdown += `## Feature Analysis\n\n`;
-    
-    // Add feature analysis
+
+    markdown += `## Feature Summary\n\n`;
+
+    // Recursive function to count and list features
+    const countFeatures = (features) => {
+      let count = 0;
+      features.forEach(feature => {
+        count++;
+        if (feature.features && feature.features.length > 0) {
+          count += countFeatures(feature.features);
+        }
+      });
+      return count;
+    };
+
+    // Add feature summary
     quotationInFeaturesFormat.features.forEach((feature, index) => {
       markdown += `### ${index + 1}. ${feature.name}\n`;
-      markdown += `- **Description:** ${feature.description}\n`;
       markdown += `- **Type:** ${feature.childType || 'N/A'}\n`;
       markdown += `- **ID:** ${feature.id}\n`;
-      
+
       if (feature.features && feature.features.length > 0) {
         markdown += `- **Sub-features:** ${feature.features.length}\n`;
         feature.features.forEach((subFeature, subIndex) => {
@@ -735,15 +912,18 @@ Example format:
       }
       markdown += `\n`;
     });
-    
+
+    const totalFeatures = countFeatures(quotationInFeaturesFormat.features);
+
     markdown += `## Implementation Notes\n\n`;
-    markdown += `- Total features selected: ${quotationInFeaturesFormat.features.length}\n`;
+    markdown += `- Total features selected: ${quotationInFeaturesFormat.features.length} (${totalFeatures} including sub-features)\n`;
     markdown += `- Generated from template: features.json\n`;
     markdown += `- Follows hierarchical structure requirements\n`;
-    markdown += `- Format matches exact features.json structure\n\n`;
-    
+    markdown += `- **Reduced format:** Contains only feature names and IDs (image and description removed for smaller file size)\n`;
+    markdown += `- Image and description can be added later if needed by referencing features.json\n\n`;
+
     markdown += `## File Structure\n\n`;
-    markdown += `- **Main JSON:** \`${quotationMetadata.quotationId}.json\` - Exact features.json format\n`;
+    markdown += `- **Main JSON:** \`${quotationMetadata.quotationId}.json\` - Reduced format (name & ID only)\n`;
     markdown += `- **Metadata:** \`${quotationMetadata.quotationId}_metadata.json\` - Quotation metadata\n`;
     markdown += `- **Markdown:** \`${quotationMetadata.quotationId}.md\` - This file\n\n`;
     
@@ -853,11 +1033,42 @@ Return ONLY the modified features array in JSON format.`;
         const modifiedFeatures = JSON.parse(responseText);
         const validatedFeatures = this.validateHierarchicalLogic(Array.isArray(modifiedFeatures) ? modifiedFeatures : [modifiedFeatures]);
         console.log(`✅ Successfully validated ${validatedFeatures.length} modified features`);
-        
+
+        // Validate input features
+        const inputValidation = this.validateQuotation({ features: validatedFeatures }, 'input');
+        if (!inputValidation.valid) {
+          console.error('❌ Modified quotation validation failed:');
+          inputValidation.errors.forEach(err => console.error(`  - ${err}`));
+          yield `❌ **Validation Error:**\n\n`;
+          yield `The modified quotation has validation errors:\n`;
+          for (const err of inputValidation.errors) {
+            yield `- ${err}\n`;
+          }
+          return;
+        }
+
+        // Strip unnecessary data
+        const strippedFeatures = this.stripUnnecessaryData(validatedFeatures);
+
+        // Validate output quotation
+        const outputValidation = this.validateQuotation({ features: strippedFeatures }, 'output');
+        if (!outputValidation.valid) {
+          console.error('❌ Output quotation validation failed:');
+          outputValidation.errors.forEach(err => console.error(`  - ${err}`));
+          yield `❌ **Output Validation Error:**\n\n`;
+          yield `The output quotation has validation errors:\n`;
+          for (const err of outputValidation.errors) {
+            yield `- ${err}\n`;
+          }
+          return;
+        }
+
+        console.log('✅ Modified quotation validation passed');
+
         // Update quotation state
-        this.quotationState.selectedFeatures = validatedFeatures;
+        this.quotationState.selectedFeatures = strippedFeatures;
         this.quotationState.phase = 'completed';
-        
+
         // Save modified quotation
         const quotationMetadata = {
           quotationId: `QUO_${Date.now()}`,
@@ -868,17 +1079,18 @@ Return ONLY the modified features array in JSON format.`;
           modificationReason: userInput
         };
 
-        const quotationInFeaturesFormat = {
-          features: validatedFeatures
+        const quotationInReducedFormat = {
+          features: strippedFeatures
         };
 
-        await this.saveQuotationToFile(quotationMetadata, quotationInFeaturesFormat);
-        
+        await this.saveQuotationToFile(quotationMetadata, quotationInReducedFormat);
+
         yield `✅ **Quotation Modified Successfully!**\n\n`;
-        yield `📋 **Updated Features:**\n\n`;
-        yield `\`\`\`json\n${JSON.stringify(quotationInFeaturesFormat, null, 2)}\n\`\`\`\n\n`;
+        yield `📋 **Updated Features (Reduced Format):**\n\n`;
+        yield `\`\`\`json\n${JSON.stringify(quotationInReducedFormat, null, 2)}\n\`\`\`\n\n`;
         yield `📁 **Modified quotation saved to:** quotations/${quotationMetadata.quotationId}.json\n\n`;
         yield `🔄 **Modification reason:** ${userInput}\n\n`;
+        yield `📝 **Note:** Output contains only feature names and IDs for reduced file size.\n\n`;
         yield `The quotation has been updated and saved with your requested changes.`;
         
       } catch (parseError) {

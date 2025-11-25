@@ -1,11 +1,10 @@
 {
-  "quotationId": "QUO_1760354281899",
+  "quotationId": "QUO_1764071175201",
   "customerRequirements": {
-    "businessType": "Single Vendor",
-    "scale": "medium",
+    "businessType": "single-vendor",
+    "scale": "small",
     "requiredFeatures": [
       "Platform Preference",
-      "CMS Panel For Admin",
       "User Registration and Authentication",
       "Home Page/Landing Page",
       "Search bar",
@@ -13,37 +12,25 @@
       "Menu Bar",
       "Category Selection",
       "Products Catalog Page",
-      "Wishlist",
       "Product View Page",
       "Cart System",
       "Checkout Process",
       "Help/Support",
-      "Shipping/Return System",
       "About Us",
       "Contact Us",
-      "Newsletter",
       "Privacy Policy",
       "Terms of Service",
       "Footer",
-      "Account and profile",
-      "Addons"
+      "Account and profile"
     ],
-    "preferences": {
-      "Payment Methods": [
-        "COD",
-        "Third Party gateways"
-      ],
-      "Addons": [
-        "Google Analytics"
-      ]
-    },
+    "preferences": {},
     "needsClarification": [
-      "What specific payment gateways are preferred besides COD?",
-      "What specific sales analysis features are required?"
+      "What specific payment methods are required?",
+      "Is there a need for any specific marketing features like a newsletter?"
     ],
     "confidence": 0.8
   },
-  "generatedAt": "2025-10-13T11:18:01.899Z",
+  "generatedAt": "2025-11-25T11:46:15.201Z",
   "status": "completed",
   "version": "1.0"
 }

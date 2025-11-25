@@ -1,0 +1,3644 @@
+{
+    "features": [
+        {
+            "name": "Platform Preference",
+            "description": "The platform preference of the client",
+            "childType": "radio",
+            "id": "SyNjOiS",
+            "context": {
+                "keywords": [
+                    "platform type",
+                    "setup type",
+                    "ecommerce structure",
+                    "business model",
+                    "vendor system"
+                ],
+                "synonyms": [
+                    "store type",
+                    "marketplace model",
+                    "shop type selection"
+                ],
+                "user_examples": [
+                    "I want a normal ecommerce where only I sell products",
+                    "I want a marketplace like Amazon",
+                    "Multiple people will sell on my platform",
+                    "Only my brand will sell products"
+                ],
+                "related_goals": [
+                    "overall architecture decision",
+                    "scalability",
+                    "admin control",
+                    "business model fit"
+                ],
+                "business_area": "core-platform",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Single Vendor",
+                    "description": "Platform where you are the admin for creating/uploading/managing marketplace for your own products",
+                    "childType": "radio",
+                    "id": "iRILsH9",
+                    "context": {
+                        "keywords": [
+                            "single store",
+                            "own products",
+                            "brand-only store",
+                            "normal ecommerce"
+                        ],
+                        "synonyms": [
+                            "individual store model",
+                            "standalone ecommerce"
+                        ],
+                        "user_examples": [
+                            "Only I will upload products",
+                            "This is just my own shop",
+                            "I am the only seller"
+                        ],
+                        "related_goals": [
+                            "simple setup",
+                            "admin-only management",
+                            "fast launch"
+                        ],
+                        "business_area": "platform-type",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "CMS Panel For Admin",
+                            "description": "Backend interface used by administrators or site owners to manage and control various aspects of their ecommerce website",
+                            "id": "aed4QfY",
+                            "context": {
+                                "keywords": [
+                                    "admin dashboard",
+                                    "admin panel",
+                                    "backend system",
+                                    "store management"
+                                ],
+                                "synonyms": [
+                                    "admin CMS",
+                                    "website control panel"
+                                ],
+                                "user_examples": [
+                                    "I want a dashboard to manage the website",
+                                    "Admin should control everything",
+                                    "Need a backend to manage orders and products"
+                                ],
+                                "related_goals": [
+                                    "management",
+                                    "content control",
+                                    "product operations"
+                                ],
+                                "business_area": "backend-admin",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Multi Vendor",
+                    "description": "Platform where you are the admin for providing marketplace to other vendors for creating/uploading/managing their products",
+                    "childType": "checkBox",
+                    "id": "swTzeoM",
+                    "context": {
+                        "keywords": [
+                            "multi vendor",
+                            "marketplace",
+                            "seller system",
+                            "vendor onboarding",
+                            "third party sellers"
+                        ],
+                        "synonyms": [
+                            "marketplace model",
+                            "multi-seller store"
+                        ],
+                        "user_examples": [
+                            "I want a marketplace like Flipkart",
+                            "Vendors should upload their own products",
+                            "Multiple sellers will manage their stores"
+                        ],
+                        "related_goals": [
+                            "scalability",
+                            "vendor operations",
+                            "large product variety"
+                        ],
+                        "business_area": "platform-type",
+                        "importance": "high",
+                        "relevance_for": [
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "CMS Panel for Admin",
+                            "description": "Backend interface used by administrators or site owners to manage and control various aspects of their ecommerce website",
+                            "id": "X3zjsuq",
+                            "context": {
+                                "keywords": [
+                                    "admin dashboard",
+                                    "admin management",
+                                    "marketplace control"
+                                ],
+                                "synonyms": [
+                                    "admin CMS",
+                                    "backend admin portal"
+                                ],
+                                "user_examples": [
+                                    "Admin should manage all vendors",
+                                    "Need a central control system",
+                                    "Admin panel to handle disputes, products, vendors"
+                                ],
+                                "related_goals": [
+                                    "platform stability",
+                                    "vendor control",
+                                    "marketplace management"
+                                ],
+                                "business_area": "backend-admin",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "CMS Panel For Vendors",
+                            "description": "Backend interface provided to individual vendors onboarded who operate within the ecommerce website with specific access rights",
+                            "id": "rTYzLgu",
+                            "context": {
+                                "keywords": [
+                                    "vendor dashboard",
+                                    "seller panel",
+                                    "vendor login",
+                                    "vendor product management"
+                                ],
+                                "synonyms": [
+                                    "seller portal",
+                                    "vendor CMS"
+                                ],
+                                "user_examples": [
+                                    "Vendors will upload products themselves",
+                                    "Sellers should have their own dashboard",
+                                    "Vendors must manage orders and inventory"
+                                ],
+                                "related_goals": [
+                                    "vendor autonomy",
+                                    "operational efficiency",
+                                    "scalability"
+                                ],
+                                "business_area": "vendor-operations",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "User Registration and Authentication",
+            "description": "Customers can create accounts and log in securely to access the website's features and make purchases",
+            "childType": "checkBox",
+            "id": "s7A6YK6",
+            "context": {
+                "keywords": [
+                    "user login",
+                    "authentication",
+                    "security",
+                    "signup",
+                    "onboarding"
+                ],
+                "synonyms": [
+                    "account creation",
+                    "customer login flow"
+                ],
+                "user_examples": [
+                    "Users should log in",
+                    "I need Google and OTP login",
+                    "Customers should reset passwords easily"
+                ],
+                "related_goals": [
+                    "security",
+                    "user convenience",
+                    "conversion"
+                ],
+                "business_area": "authentication",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Login/Signup page",
+                    "description": "A page where customers can either log in to their existing accounts or sign up for new ones",
+                    "childType": "checkBox",
+                    "id": "U9WURev",
+                    "context": {
+                        "keywords": [
+                            "login page",
+                            "signup UI",
+                            "registration screen"
+                        ],
+                        "synonyms": [
+                            "authentication page",
+                            "user access panel"
+                        ],
+                        "user_examples": [
+                            "Users should easily register",
+                            "Need login and signup screen",
+                            "I want a clean login page"
+                        ],
+                        "related_goals": [
+                            "user onboarding",
+                            "engagement"
+                        ],
+                        "business_area": "authentication-ui",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Manual login with email verification",
+                            "description": "Customers can log in using their email address and verify their identity",
+                            "id": "ciPH1W5",
+                            "context": {
+                                "keywords": [
+                                    "email login",
+                                    "email signup",
+                                    "email verification"
+                                ],
+                                "synonyms": [
+                                    "email-based access"
+                                ],
+                                "user_examples": [
+                                    "Users will log in with email",
+                                    "I need email verification"
+                                ],
+                                "related_goals": [
+                                    "security",
+                                    "trust"
+                                ],
+                                "business_area": "authentication",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Manual login with number verification",
+                            "description": "Customers can log in using their phone number and verify their identity",
+                            "id": "GDQJ4EX",
+                            "context": {
+                                "keywords": [
+                                    "otp login",
+                                    "phone login",
+                                    "mobile number verification",
+                                    "sms login"
+                                ],
+                                "synonyms": [
+                                    "OTP-based access"
+                                ],
+                                "user_examples": [
+                                    "Users will log in using OTP",
+                                    "I want phone login"
+                                ],
+                                "related_goals": [
+                                    "security",
+                                    "convenience"
+                                ],
+                                "business_area": "authentication",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Facebook login",
+                            "description": "Customers can log in using their Facebook accounts for convenience",
+                            "id": "1BExsvW",
+                            "context": {
+                                "keywords": [
+                                    "social login",
+                                    "facebook auth",
+                                    "fb login"
+                                ],
+                                "synonyms": [
+                                    "login with Facebook"
+                                ],
+                                "user_examples": [
+                                    "Allow Facebook login",
+                                    "Users can log in using FB"
+                                ],
+                                "related_goals": [
+                                    "easy onboarding",
+                                    "conversion"
+                                ],
+                                "business_area": "authentication",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Google login",
+                            "description": "Customers can log in using their Google accounts for convenience",
+                            "id": "yyKJZRt",
+                            "context": {
+                                "keywords": [
+                                    "google login",
+                                    "gmail login",
+                                    "google auth",
+                                    "social login"
+                                ],
+                                "synonyms": [
+                                    "sign in with google"
+                                ],
+                                "user_examples": [
+                                    "Users will log in via Google",
+                                    "Add Gmail login"
+                                ],
+                                "related_goals": [
+                                    "easy onboarding",
+                                    "conversion"
+                                ],
+                                "business_area": "authentication",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Reset Password by phone/email",
+                            "description": "Customers can securely reset their passwords if they forget them",
+                            "id": "6Y0fU1A",
+                            "context": {
+                                "keywords": [
+                                    "reset password",
+                                    "forgot password",
+                                    "password recovery"
+                                ],
+                                "synonyms": [
+                                    "account recovery"
+                                ],
+                                "user_examples": [
+                                    "Forgot password option",
+                                    "Users should reset password"
+                                ],
+                                "related_goals": [
+                                    "user convenience",
+                                    "safety"
+                                ],
+                                "business_area": "authentication",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Two-factor authentication",
+                    "description": "Customers can opt for an additional layer of security by requiring a code sent to their phone or email during login",
+                    "id": "3zVAg3B",
+                    "context": {
+                        "keywords": [
+                            "2fa",
+                            "two-factor",
+                            "otp security",
+                            "double verification"
+                        ],
+                        "synonyms": [
+                            "multi-step authentication"
+                        ],
+                        "user_examples": [
+                            "I want 2FA for security",
+                            "Need extra login protection"
+                        ],
+                        "related_goals": [
+                            "security",
+                            "fraud prevention"
+                        ],
+                        "business_area": "authentication",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Home Page/Landing Page",
+            "description": "The main page of the website where customers land when they first visit, featuring various segments to navigate and explore",
+            "childType": "checkBox",
+            "id": "P97lKkr",
+            "context": {
+                "keywords": [
+                    "homepage",
+                    "landing page",
+                    "main page",
+                    "home layout",
+                    "website first screen"
+                ],
+                "synonyms": [
+                    "front page",
+                    "entry page",
+                    "homepage design"
+                ],
+                "user_examples": [
+                    "I want a good homepage layout",
+                    "The landing page should show trending products",
+                    "Need banners and categories on the homepage",
+                    "Show deals and best products on top"
+                ],
+                "related_goals": [
+                    "customer engagement",
+                    "conversion improvement",
+                    "branding",
+                    "first impression"
+                ],
+                "business_area": "frontend-ui",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Top Banner and content Segment",
+                    "description": "A top section of the home page that may display rotating or fixed images of promotions and important information about the website",
+                    "childType": "checkBox",
+                    "id": "Zr5MmYa",
+                    "context": {
+                        "keywords": [
+                            "hero banner",
+                            "top banner",
+                            "carousel",
+                            "homepage banner"
+                        ],
+                        "synonyms": [
+                            "main banner",
+                            "homepage slider"
+                        ],
+                        "user_examples": [
+                            "I want rotating banners on top",
+                            "Add a main banner to show offers",
+                            "Need dynamic banners on homepage"
+                        ],
+                        "related_goals": [
+                            "promotion visibility",
+                            "branding",
+                            "offer display"
+                        ],
+                        "business_area": "homepage-visual",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Dynamic",
+                            "description": " ",
+                            "id": "b23KoW9",
+                            "context": {
+                                "keywords": [
+                                    "dynamic banner",
+                                    "rotating banner",
+                                    "slideshow banner"
+                                ],
+                                "synonyms": [
+                                    "carousel",
+                                    "auto-rotating banner"
+                                ],
+                                "user_examples": [
+                                    "I want sliding banners",
+                                    "Banner should rotate automatically"
+                                ],
+                                "related_goals": [
+                                    "engagement",
+                                    "modern UI"
+                                ],
+                                "business_area": "homepage-visual",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Static",
+                            "description": " ",
+                            "id": "dgKHJh5",
+                            "context": {
+                                "keywords": [
+                                    "static banner",
+                                    "fixed banner"
+                                ],
+                                "synonyms": [
+                                    "single image banner"
+                                ],
+                                "user_examples": [
+                                    "Just one banner is enough",
+                                    "We don’t need rotating banners"
+                                ],
+                                "related_goals": [
+                                    "simplicity",
+                                    "fast loading"
+                                ],
+                                "business_area": "homepage-visual",
+                                "importance": "low",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Best Category Segment",
+                    "description": "A section showing top visited/purchased categories of products by customers like shoes and clothes: For vendors selling multi category products",
+                    "id": "W8m4b3E",
+                    "context": {
+                        "keywords": [
+                            "category showcase",
+                            "top categories",
+                            "popular categories"
+                        ],
+                        "synonyms": [
+                            "featured categories"
+                        ],
+                        "user_examples": [
+                            "Show popular categories at the top",
+                            "Display best categories for users",
+                            "Highlight main categories on homepage"
+                        ],
+                        "related_goals": [
+                            "user navigation",
+                            "product discovery"
+                        ],
+                        "business_area": "homepage-content",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Best Product Segment",
+                    "description": "A section highlighting most visited/rated/purchased products by customers",
+                    "id": "zVrOReP",
+                    "context": {
+                        "keywords": [
+                            "best products",
+                            "popular products",
+                            "top-rated products"
+                        ],
+                        "synonyms": [
+                            "featured products",
+                            "trending products"
+                        ],
+                        "user_examples": [
+                            "Show best selling products",
+                            "Display most viewed items"
+                        ],
+                        "related_goals": [
+                            "sales boost",
+                            "conversion"
+                        ],
+                        "business_area": "homepage-content",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Top Deal segment",
+                    "description": "A section where top discounted and rated products are shown",
+                    "id": "ligE0CG",
+                    "context": {
+                        "keywords": [
+                            "deals",
+                            "discounts",
+                            "offers",
+                            "top deals"
+                        ],
+                        "synonyms": [
+                            "deal section",
+                            "offer area"
+                        ],
+                        "user_examples": [
+                            "Show offers on the home page",
+                            "I want a deals section"
+                        ],
+                        "related_goals": [
+                            "promotion",
+                            "sales uplift"
+                        ],
+                        "business_area": "homepage-content",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Most Recommended Segment",
+                    "description": "A section displaying products recommended based on customer preferences or past purchases",
+                    "id": "zmP6lU5",
+                    "context": {
+                        "keywords": [
+                            "recommended products",
+                            "AI recommendations",
+                            "personalized products"
+                        ],
+                        "synonyms": [
+                            "you may like",
+                            "suggested products"
+                        ],
+                        "user_examples": [
+                            "Show recommended items to users",
+                            "Add personalized product list"
+                        ],
+                        "related_goals": [
+                            "personalization",
+                            "engagement"
+                        ],
+                        "business_area": "homepage-content",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Previously Purchased segment",
+                    "description": "A section showing products that the customer has purchased in the past for easy reordering",
+                    "id": "qoH51Du",
+                    "context": {
+                        "keywords": [
+                            "purchase history",
+                            "reorder products",
+                            "past orders"
+                        ],
+                        "synonyms": [
+                            "recent purchases"
+                        ],
+                        "user_examples": [
+                            "Users should see previously purchased items",
+                            "Need reorder products section"
+                        ],
+                        "related_goals": [
+                            "repeat purchase",
+                            "loyalty"
+                        ],
+                        "business_area": "customer-history",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Custom Category Segment",
+                    "description": "A section where the Admin/Vendor can feature specific product categories or promotions tailored to seasonal trends: For vendors selling multi category products",
+                    "childType": "checkBox",
+                    "id": "cFuDlcY",
+                    "context": {
+                        "keywords": [
+                            "custom categories",
+                            "featured categories",
+                            "category promotions"
+                        ],
+                        "synonyms": [
+                            "manual featured categories"
+                        ],
+                        "user_examples": [
+                            "I want to highlight special categories",
+                            "Show seasonal categories",
+                            "Admin should choose custom categories"
+                        ],
+                        "related_goals": [
+                            "seasonal marketing",
+                            "custom promotion"
+                        ],
+                        "business_area": "homepage-customization",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Dynamic",
+                            "description": " ",
+                            "id": "b23KoW9",
+                            "context": {
+                                "keywords": [
+                                    "dynamic category section",
+                                    "auto-rotating category box"
+                                ],
+                                "synonyms": [
+                                    "dynamic display"
+                                ],
+                                "user_examples": [
+                                    "Make categories rotate dynamically",
+                                    "Dynamic category display needed"
+                                ],
+                                "related_goals": [
+                                    "engagement",
+                                    "dynamic UI"
+                                ],
+                                "business_area": "homepage-customization",
+                                "importance": "low",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Static",
+                            "description": " ",
+                            "id": "dgKHJh5",
+                            "context": {
+                                "keywords": [
+                                    "static category display",
+                                    "fixed categories"
+                                ],
+                                "synonyms": [
+                                    "non-rotating category block"
+                                ],
+                                "user_examples": [
+                                    "Static category list is enough",
+                                    "No need for rotating categories"
+                                ],
+                                "related_goals": [
+                                    "simplicity"
+                                ],
+                                "business_area": "homepage-customization",
+                                "importance": "low",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Search bar",
+            "description": "A search bar is usually displayed on the Header of a website where customers can enter keywords or phrases to find specific products",
+            "childType": "checkBox",
+            "id": "O8tGFby",
+            "context": {
+                "keywords": [
+                    "search bar",
+                    "product search",
+                    "site search",
+                    "search functionality",
+                    "header search"
+                ],
+                "synonyms": [
+                    "search box",
+                    "search field",
+                    "search input"
+                ],
+                "user_examples": [
+                    "Users should be able to search products",
+                    "I want a powerful search bar",
+                    "Add product search on the website"
+                ],
+                "related_goals": [
+                    "product discovery",
+                    "navigation",
+                    "user convenience"
+                ],
+                "business_area": "search-ui",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Generic search",
+                    "description": "Allows customers to perform broad searches across the entire product catalog regardless of category",
+                    "id": "LJU9iIw",
+                    "context": {
+                        "keywords": [
+                            "generic search",
+                            "broad search",
+                            "full catalog search"
+                        ],
+                        "synonyms": [
+                            "global search"
+                        ],
+                        "user_examples": [
+                            "Search everything from one bar",
+                            "Users should find any product easily"
+                        ],
+                        "related_goals": [
+                            "discoverability",
+                            "ease of use"
+                        ],
+                        "business_area": "search-core",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Specific Search",
+                    "description": "Enables customers to conduct focused searches for products based on specific attributes",
+                    "childType": "checkBox",
+                    "id": "b0w74a3",
+                    "context": {
+                        "keywords": [
+                            "filtered search",
+                            "specific search",
+                            "attribute based search"
+                        ],
+                        "synonyms": [
+                            "advanced search",
+                            "precise search"
+                        ],
+                        "user_examples": [
+                            "Search by category or product type",
+                            "Users should narrow down search"
+                        ],
+                        "related_goals": [
+                            "precision",
+                            "user control"
+                        ],
+                        "business_area": "search-advanced",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Category based search",
+                            "description": "Allows customers to narrow down their search by selecting a specific product category example electronics",
+                            "id": "4QlJX52",
+                            "context": {
+                                "keywords": [
+                                    "category filter",
+                                    "category search",
+                                    "narrow search"
+                                ],
+                                "synonyms": [
+                                    "category-based filtering"
+                                ],
+                                "user_examples": [
+                                    "Search by category",
+                                    "Users want to filter by category"
+                                ],
+                                "related_goals": [
+                                    "quick filtering"
+                                ],
+                                "business_area": "search-filter",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Product based search",
+                            "description": "Enables customers to search for products by directly entering product names example 14-inch macbook pro",
+                            "id": "xw7nlee",
+                            "context": {
+                                "keywords": [
+                                    "product search",
+                                    "direct search",
+                                    "keyword search"
+                                ],
+                                "synonyms": [
+                                    "specific product search"
+                                ],
+                                "user_examples": [
+                                    "Users search exact product name",
+                                    "Search ‘iPhone 14’ directly"
+                                ],
+                                "related_goals": [
+                                    "precision",
+                                    "ease of access"
+                                ],
+                                "business_area": "search-core",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Header",
+            "description": "The Top segment of the website, which usually consists of companies' logo, searchbar, menu bar, signup and other important features related to the website",
+            "id": "8sovoEH",
+            "context": {
+                "keywords": [
+                    "header",
+                    "top bar",
+                    "navigation header",
+                    "website top area"
+                ],
+                "synonyms": [
+                    "top section",
+                    "site header"
+                ],
+                "user_examples": [
+                    "I want a clean header",
+                    "Header should have logo and search",
+                    "Need login and cart in the header"
+                ],
+                "related_goals": [
+                    "navigation",
+                    "branding",
+                    "usability"
+                ],
+                "business_area": "frontend-ui",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Menu Bar",
+            "description": "Menu bar help users navigate through the website and access different sections or features you have selected",
+            "id": "WYjVYDA",
+            "context": {
+                "keywords": [
+                    "menu bar",
+                    "navigation bar",
+                    "navbar",
+                    "menu navigation"
+                ],
+                "synonyms": [
+                    "site menu",
+                    "top menu"
+                ],
+                "user_examples": [
+                    "Need a menu bar for navigation",
+                    "Add categories in the top menu",
+                    "Users should navigate easily"
+                ],
+                "related_goals": [
+                    "navigation",
+                    "usability",
+                    "structure"
+                ],
+                "business_area": "frontend-navigation",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Category Selection",
+            "description": "Selection where customers are interested in purchasing specific products like shoes. Usually its in menu bar, a separate page or in a header for vendors selling multi category products",
+            "childType": "checkBox",
+            "id": "5OEnycg",
+            "context": {
+                "keywords": [
+                    "category selection",
+                    "browse categories",
+                    "category navigation"
+                ],
+                "synonyms": [
+                    "category picker",
+                    "category listing"
+                ],
+                "user_examples": [
+                    "Users should browse categories",
+                    "Show categories in the menu",
+                    "Category-wise browsing is required"
+                ],
+                "related_goals": [
+                    "navigation",
+                    "product discovery"
+                ],
+                "business_area": "product-catalog",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Subcategories",
+                    "description": "Categories may be further divided into subcategories to provide more specific options for customers to choose from like for electronics, sub categories could be mobile,laptop",
+                    "id": "RMZn3K0",
+                    "context": {
+                        "keywords": [
+                            "subcategories",
+                            "nested categories",
+                            "subcategory listing"
+                        ],
+                        "synonyms": [
+                            "child categories"
+                        ],
+                        "user_examples": [
+                            "Need subcategories under main categories",
+                            "Show mobile under electronics"
+                        ],
+                        "related_goals": [
+                            "better navigation",
+                            "drill-down browsing"
+                        ],
+                        "business_area": "product-catalog",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Featured Categories",
+                    "description": "The Category Selection may highlight certain categories as featured or recommended,either based on promotional campaigns or customer preferences",
+                    "id": "H7sKuJl",
+                    "context": {
+                        "keywords": [
+                            "featured categories",
+                            "highlighted categories",
+                            "recommended categories"
+                        ],
+                        "synonyms": [
+                            "featured category section"
+                        ],
+                        "user_examples": [
+                            "Show important categories first",
+                            "Highlight trending categories"
+                        ],
+                        "related_goals": [
+                            "promotion",
+                            "visibility"
+                        ],
+                        "business_area": "product-catalog",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Visual Navigation",
+                    "description": "Incorporating images or icons to represent different product categories, making the Category Selection feature more visually appealing",
+                    "id": "W1xBfzn",
+                    "context": {
+                        "keywords": [
+                            "visual categories",
+                            "category icons",
+                            "image-based navigation"
+                        ],
+                        "synonyms": [
+                            "visual menu"
+                        ],
+                        "user_examples": [
+                            "Show images for categories",
+                            "Make category navigation visual"
+                        ],
+                        "related_goals": [
+                            "engagement",
+                            "UI enhancement"
+                        ],
+                        "business_area": "product-catalog",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Products Catalog Page",
+            "description": "This Page showcase the available products and help users find what they're looking for",
+            "childType": "checkBox",
+            "id": "W6AdEhN",
+            "context": {
+                "keywords": [
+                    "catalog page",
+                    "product listing",
+                    "shop page",
+                    "browse products",
+                    "category page"
+                ],
+                "synonyms": [
+                    "product catalog",
+                    "listing page",
+                    "catalog view"
+                ],
+                "user_examples": [
+                    "I want a page where users can see all products",
+                    "Need a product listing page",
+                    "Users should browse products category-wise"
+                ],
+                "related_goals": [
+                    "product discovery",
+                    "navigation",
+                    "conversion"
+                ],
+                "business_area": "catalog",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Product Listing",
+                    "description": "Displays a grid or list of product thumbnails, titles, prices, descriptions and rating to provide an overview of available products",
+                    "id": "lsu3H9Q",
+                    "context": {
+                        "keywords": [
+                            "product list",
+                            "product grid",
+                            "product thumbnails"
+                        ],
+                        "synonyms": [
+                            "listing view",
+                            "product gallery"
+                        ],
+                        "user_examples": [
+                            "Show product grid",
+                            "I want a clean product listing",
+                            "Display price and rating in listings"
+                        ],
+                        "related_goals": [
+                            "visual clarity",
+                            "product comparison"
+                        ],
+                        "business_area": "catalog",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Filtering and Sorting",
+                    "description": "Customers have the ability to filter and sort products or categories based on criterias like price, customer ratings etc",
+                    "childType": "checkBox",
+                    "id": "hEETgAj",
+                    "context": {
+                        "keywords": [
+                            "filters",
+                            "sorting",
+                            "product filter",
+                            "catalog filters"
+                        ],
+                        "synonyms": [
+                            "advanced filtering",
+                            "refine results"
+                        ],
+                        "user_examples": [
+                            "Users should filter by price",
+                            "Need sort by rating or newest",
+                            "Add category filters"
+                        ],
+                        "related_goals": [
+                            "precision",
+                            "ease of finding products"
+                        ],
+                        "business_area": "catalog-filtering",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Price",
+                            "description": "Products are filtered and sorted based on their price, either from the lowest price to the highest or vice versa",
+                            "id": "9A7xvqp",
+                            "context": {
+                                "keywords": [
+                                    "price filter",
+                                    "sort by price",
+                                    "low to high"
+                                ],
+                                "synonyms": [
+                                    "price sorting"
+                                ],
+                                "user_examples": [
+                                    "Filter by lowest price",
+                                    "Sort high to low"
+                                ],
+                                "related_goals": [
+                                    "budget control"
+                                ],
+                                "business_area": "catalog-filtering",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Customers Rating",
+                            "description": "Products are filtered and sorted based on customers rating, either from the lowest price to the highest or vice versa",
+                            "id": "4ShlaRQ",
+                            "context": {
+                                "keywords": [
+                                    "rating filter",
+                                    "sort by rating",
+                                    "top rated"
+                                ],
+                                "synonyms": [
+                                    "customer rating sort"
+                                ],
+                                "user_examples": [
+                                    "Filter best rated products"
+                                ],
+                                "related_goals": [
+                                    "trust",
+                                    "quality preference"
+                                ],
+                                "business_area": "catalog-filtering",
+                                "importance": "low",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Category/brand filter",
+                            "description": "Customers are shown all categories/subcategories to filter out selected products",
+                            "id": "4UXIce8",
+                            "context": {
+                                "keywords": [
+                                    "category filter",
+                                    "brand filter",
+                                    "subcategory filter"
+                                ],
+                                "synonyms": [
+                                    "category selection filter"
+                                ],
+                                "user_examples": [
+                                    "Filter by category",
+                                    "Show brand filter"
+                                ],
+                                "related_goals": [
+                                    "better navigation"
+                                ],
+                                "business_area": "catalog-filtering",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Newest Arrivals",
+                            "description": "Products are filtered and sorted based on their arrival date, with the newest items displayed first",
+                            "id": "XmMmqPw",
+                            "context": {
+                                "keywords": [
+                                    "new arrivals",
+                                    "latest products"
+                                ],
+                                "synonyms": [
+                                    "sort newest"
+                                ],
+                                "user_examples": [
+                                    "Show latest products first"
+                                ],
+                                "related_goals": [
+                                    "freshness",
+                                    "new launch visibility"
+                                ],
+                                "business_area": "catalog-filtering",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Best-Selling",
+                            "description": "Products are sorted based on their popularity or sales volume, with the most popular or best-selling items displayed first",
+                            "id": "DsWuhat",
+                            "context": {
+                                "keywords": [
+                                    "best sellers",
+                                    "popular products"
+                                ],
+                                "synonyms": [
+                                    "trending products"
+                                ],
+                                "user_examples": [
+                                    "Sort by best selling"
+                                ],
+                                "related_goals": [
+                                    "conversion",
+                                    "popular demand"
+                                ],
+                                "business_area": "catalog-filtering",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Discount or Savings",
+                            "description": "Products are filtered and sorted based on the amount of discount offered, with items featuring the highest discounts displayed first",
+                            "id": "O1G1otv",
+                            "context": {
+                                "keywords": [
+                                    "discount filter",
+                                    "offer sorting",
+                                    "deal filter"
+                                ],
+                                "synonyms": [
+                                    "discount sort"
+                                ],
+                                "user_examples": [
+                                    "Filter by discount",
+                                    "Show high discount items"
+                                ],
+                                "related_goals": [
+                                    "deal attraction",
+                                    "sales increase"
+                                ],
+                                "business_area": "catalog-filtering",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Size or Dimension",
+                            "description": "For products such as clothing, items may be sorted and filtered based on their size or dimensions, making it easier for customers to find products",
+                            "id": "dkONXQ0",
+                            "context": {
+                                "keywords": [
+                                    "size filter",
+                                    "dimension filter"
+                                ],
+                                "synonyms": [
+                                    "size sorting"
+                                ],
+                                "user_examples": [
+                                    "Filter by size",
+                                    "Show available sizes"
+                                ],
+                                "related_goals": [
+                                    "fit selection"
+                                ],
+                                "business_area": "catalog-filtering",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "fashion",
+                                    "furniture",
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Color",
+                            "description": "Products may be sorted and filtered based on their color variations, allowing customers to quickly find products",
+                            "id": "Mc6TATk",
+                            "context": {
+                                "keywords": [
+                                    "color filter",
+                                    "color sorting"
+                                ],
+                                "synonyms": [
+                                    "filter by color"
+                                ],
+                                "user_examples": [
+                                    "Show products by color"
+                                ],
+                                "related_goals": [
+                                    "style preference"
+                                ],
+                                "business_area": "catalog-filtering",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "fashion",
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Pagination",
+                    "description": "pagination is used to break up large sets of search results of product listings into smaller results to be loaded quickly on the website page",
+                    "childType": "radio",
+                    "id": "hUGFw1W",
+                    "context": {
+                        "keywords": [
+                            "pagination",
+                            "show more",
+                            "infinite scroll"
+                        ],
+                        "synonyms": [
+                            "page navigation"
+                        ],
+                        "user_examples": [
+                            "I want infinite scrolling",
+                            "Use page numbers for listings",
+                            "Add load more button"
+                        ],
+                        "related_goals": [
+                            "performance",
+                            "user flow"
+                        ],
+                        "business_area": "catalog-navigation",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Numeric Pagination",
+                            "description": "Displays page numbers that users can click on to navigate through different pages of search results",
+                            "id": "pSrXW9c",
+                            "context": {
+                                "keywords": [
+                                    "page numbers",
+                                    "numeric pages"
+                                ],
+                                "synonyms": [
+                                    "numbered pagination"
+                                ],
+                                "user_examples": [
+                                    "Show page numbers"
+                                ],
+                                "related_goals": [
+                                    "user control"
+                                ],
+                                "business_area": "catalog-navigation",
+                                "importance": "low",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Infinite Scrolling",
+                            "description": "New results are automatically loaded as the user scrolls down the page. This creates a seamless browsing experience",
+                            "id": "ijhTuaK",
+                            "context": {
+                                "keywords": [
+                                    "infinite scroll",
+                                    "auto load",
+                                    "endless scroll"
+                                ],
+                                "synonyms": [
+                                    "continuous scrolling"
+                                ],
+                                "user_examples": [
+                                    "Use infinite scroll like Instagram"
+                                ],
+                                "related_goals": [
+                                    "speed",
+                                    "fluid UX"
+                                ],
+                                "business_area": "catalog-navigation",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Load More Button",
+                            "description": "Provides an option for users to load additional results by clicking on a 'Load More' button",
+                            "id": "in9dGN6",
+                            "context": {
+                                "keywords": [
+                                    "load more button",
+                                    "view more"
+                                ],
+                                "synonyms": [
+                                    "load next"
+                                ],
+                                "user_examples": [
+                                    "Add a load more button"
+                                ],
+                                "related_goals": [
+                                    "performance"
+                                ],
+                                "business_area": "catalog-navigation",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Related Items",
+                    "description": "This section is usually at the bottom of the catalogue showing other related items searched by the customer generally in same category",
+                    "id": "LwXHsV6",
+                    "context": {
+                        "keywords": [
+                            "related items",
+                            "similar products",
+                            "recommended items"
+                        ],
+                        "synonyms": [
+                            "related products"
+                        ],
+                        "user_examples": [
+                            "Show related items at bottom",
+                            "Users should see similar products"
+                        ],
+                        "related_goals": [
+                            "cross selling",
+                            "engagement"
+                        ],
+                        "business_area": "catalog-recommendation",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Wishlist",
+            "description": "A page or a section where customers can revisit the items added and purchase them at a later time",
+            "id": "zcyryLN",
+            "context": {
+                "keywords": [
+                    "wishlist",
+                    "save items",
+                    "favorite products"
+                ],
+                "synonyms": [
+                    "saved items",
+                    "favorites list"
+                ],
+                "user_examples": [
+                    "Users should save products for later",
+                    "Add to wishlist feature needed",
+                    "Customers may check saved items later"
+                ],
+                "related_goals": [
+                    "user retention",
+                    "future purchase intent",
+                    "engagement"
+                ],
+                "business_area": "user-saved-items",
+                "importance": "medium",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Product View Page",
+            "description": "Serves as the detailed page for a specific product",
+            "childType": "checkBox",
+            "id": "IlHTC8n",
+            "context": {
+                "keywords": [
+                    "product details page",
+                    "product view",
+                    "item page",
+                    "PDP",
+                    "product detail screen"
+                ],
+                "synonyms": [
+                    "product detail page",
+                    "single product page"
+                ],
+                "user_examples": [
+                    "I need a detailed product page",
+                    "Users should see full product information",
+                    "Show product images, price, ratings"
+                ],
+                "related_goals": [
+                    "conversion",
+                    "trust building",
+                    "product clarity"
+                ],
+                "business_area": "product-detail",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Product Info",
+                    "description": "This section shows the product images, Name, description, price, rating of the product etc",
+                    "id": "v8hH95p",
+                    "context": {
+                        "keywords": [
+                            "product info",
+                            "product details",
+                            "product summary",
+                            "PDP main section"
+                        ],
+                        "synonyms": [
+                            "product basic info"
+                        ],
+                        "user_examples": [
+                            "Users should see product photos and price",
+                            "Add product name, images, and rating"
+                        ],
+                        "related_goals": [
+                            "clear information",
+                            "product understanding"
+                        ],
+                        "business_area": "product-detail",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "In depth product details",
+                    "description": "This section provides deeper details of the product usually in a tabular form example product brand, weight, size, expiry etc",
+                    "id": "MLSc6dD",
+                    "context": {
+                        "keywords": [
+                            "detailed specs",
+                            "product specifications",
+                            "tech specs",
+                            "product attributes"
+                        ],
+                        "synonyms": [
+                            "detailed description"
+                        ],
+                        "user_examples": [
+                            "Add full specifications",
+                            "Need product details table"
+                        ],
+                        "related_goals": [
+                            "transparency",
+                            "decision making"
+                        ],
+                        "business_area": "product-specs",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Product video",
+                    "description": "Vendor can upload a video of their item to be shown to customers",
+                    "id": "VD91mlj",
+                    "context": {
+                        "keywords": [
+                            "product video",
+                            "video demo",
+                            "video showcase"
+                        ],
+                        "synonyms": [
+                            "video preview"
+                        ],
+                        "user_examples": [
+                            "Add video demonstration",
+                            "Show product video like Amazon"
+                        ],
+                        "related_goals": [
+                            "engagement",
+                            "trust"
+                        ],
+                        "business_area": "product-media",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Product Variants",
+                    "description": "If the product comes in different variations such as size, color, or style, users can select their preferred variant from a dropdown",
+                    "id": "SqbUm15",
+                    "context": {
+                        "keywords": [
+                            "variants",
+                            "size options",
+                            "color options",
+                            "product variations"
+                        ],
+                        "synonyms": [
+                            "product options"
+                        ],
+                        "user_examples": [
+                            "Users should choose size or color",
+                            "Need variant selection dropdown"
+                        ],
+                        "related_goals": [
+                            "user convenience",
+                            "preference selection"
+                        ],
+                        "business_area": "product-variant",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "fashion",
+                            "electronics",
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Vendor Information",
+                    "description": "This shows the vendor information, location to the customer from whom they are purchasing the product",
+                    "id": "OnYpnap",
+                    "context": {
+                        "keywords": [
+                            "vendor info",
+                            "seller details",
+                            "vendor location"
+                        ],
+                        "synonyms": [
+                            "seller profile"
+                        ],
+                        "user_examples": [
+                            "Show vendor details",
+                            "Users should know which seller they’re buying from"
+                        ],
+                        "related_goals": [
+                            "trust building",
+                            "marketplace transparency"
+                        ],
+                        "business_area": "vendor-details",
+                        "importance": "high",
+                        "relevance_for": [
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Quantity Selector",
+                    "description": "Enables users to specify the quantity of the product they wish to purchase before adding it to their cart",
+                    "id": "8oZ4oL1",
+                    "context": {
+                        "keywords": [
+                            "quantity selector",
+                            "qty input",
+                            "increase decrease"
+                        ],
+                        "synonyms": [
+                            "quantity chooser"
+                        ],
+                        "user_examples": [
+                            "Users should increase product quantity",
+                            "Add plus/minus quantity option"
+                        ],
+                        "related_goals": [
+                            "cart control"
+                        ],
+                        "business_area": "product-purchase",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Other products of Brand",
+                    "description": "This section shows other products of the same or different vendor/brand in same category",
+                    "id": "TYTVrmQ",
+                    "context": {
+                        "keywords": [
+                            "related brand products",
+                            "same brand products",
+                            "brand suggestions"
+                        ],
+                        "synonyms": [
+                            "more from brand"
+                        ],
+                        "user_examples": [
+                            "Show more products from same brand",
+                            "Users want similar brand items"
+                        ],
+                        "related_goals": [
+                            "cross selling",
+                            "exploration"
+                        ],
+                        "business_area": "product-recommendation",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Reviews and Rating",
+                    "description": "Allows customers to provide feedback on products they have purchased and rate them based on their experiences",
+                    "childType": "checkBox",
+                    "id": "LoIRdYF",
+                    "context": {
+                        "keywords": [
+                            "reviews",
+                            "ratings",
+                            "customer feedback",
+                            "product reviews"
+                        ],
+                        "synonyms": [
+                            "review section",
+                            "rating system"
+                        ],
+                        "user_examples": [
+                            "Users should rate products",
+                            "Add review section like Amazon",
+                            "Customers should write reviews"
+                        ],
+                        "related_goals": [
+                            "trust",
+                            "social proof"
+                        ],
+                        "business_area": "reviews",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Review and Rating preview",
+                            "description": "Shows list of reviews and their ratings given by other customers",
+                            "id": "qNethZ6",
+                            "context": {
+                                "keywords": [
+                                    "review preview",
+                                    "rate preview",
+                                    "review list"
+                                ],
+                                "synonyms": [
+                                    "view reviews"
+                                ],
+                                "user_examples": [
+                                    "Show customer reviews",
+                                    "Display review list"
+                                ],
+                                "related_goals": [
+                                    "trust",
+                                    "decision making"
+                                ],
+                                "business_area": "reviews",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Customer Reviews",
+                            "description": "Users can write detailed reviews sharing their opinions, experiences, and insights about the product",
+                            "childType": "radio",
+                            "id": "o7lXceZ",
+                            "context": {
+                                "keywords": [
+                                    "write review",
+                                    "add review",
+                                    "customer review writing"
+                                ],
+                                "synonyms": [
+                                    "review input"
+                                ],
+                                "user_examples": [
+                                    "Allow users to write reviews",
+                                    "Need review writing option"
+                                ],
+                                "related_goals": [
+                                    "user feedback",
+                                    "transparency"
+                                ],
+                                "business_area": "reviews",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            },
+                            "features": [
+                                {
+                                    "name": "Text based",
+                                    "description": "This refers to content that primarily consists of written text only",
+                                    "id": "pFJfHm8",
+                                    "context": {
+                                        "keywords": [
+                                            "text reviews",
+                                            "written reviews"
+                                        ],
+                                        "synonyms": [
+                                            "text feedback"
+                                        ],
+                                        "user_examples": [
+                                            "Users can write text reviews"
+                                        ],
+                                        "related_goals": [
+                                            "basic review option"
+                                        ],
+                                        "business_area": "reviews",
+                                        "importance": "medium",
+                                        "relevance_for": [
+                                            "single-vendor",
+                                            "multi-vendor"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "Multimedia based",
+                                    "description": "This refers to content that can consists of written text, images, videos",
+                                    "id": "r6PpZ0T",
+                                    "context": {
+                                        "keywords": [
+                                            "photo reviews",
+                                            "video reviews",
+                                            "multimedia reviews"
+                                        ],
+                                        "synonyms": [
+                                            "image/video review"
+                                        ],
+                                        "user_examples": [
+                                            "Allow users to upload photos in reviews",
+                                            "Need review with images"
+                                        ],
+                                        "related_goals": [
+                                            "authenticity",
+                                            "higher trust"
+                                        ],
+                                        "business_area": "reviews",
+                                        "importance": "high",
+                                        "relevance_for": [
+                                            "single-vendor",
+                                            "multi-vendor"
+                                        ]
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Star Ratings",
+                            "description": "Customers can rate the product using a star-based system, typically ranging from one to five stars",
+                            "id": "BcN099V",
+                            "context": {
+                                "keywords": [
+                                    "star rating",
+                                    "1-5 stars",
+                                    "rate product"
+                                ],
+                                "synonyms": [
+                                    "rating system"
+                                ],
+                                "user_examples": [
+                                    "Users should give star rating"
+                                ],
+                                "related_goals": [
+                                    "trust",
+                                    "quick evaluation"
+                                ],
+                                "business_area": "reviews",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Report or like Review",
+                            "description": "Allows other customers to either like or report the review if its useful or spam",
+                            "id": "N4UG6v3",
+                            "context": {
+                                "keywords": [
+                                    "report review",
+                                    "like review",
+                                    "review moderation"
+                                ],
+                                "synonyms": [
+                                    "flag review"
+                                ],
+                                "user_examples": [
+                                    "Users should report spam reviews",
+                                    "Allow like button on reviews"
+                                ],
+                                "related_goals": [
+                                    "moderation",
+                                    "quality control"
+                                ],
+                                "business_area": "reviews",
+                                "importance": "low",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Sort and Filter",
+                            "description": "Typically includes date and star based filter for reviews written by customers",
+                            "id": "jo4fBvr",
+                            "context": {
+                                "keywords": [
+                                    "review filter",
+                                    "review sorting"
+                                ],
+                                "synonyms": [
+                                    "filter reviews"
+                                ],
+                                "user_examples": [
+                                    "Sort reviews by newest",
+                                    "Filter by 5-star reviews"
+                                ],
+                                "related_goals": [
+                                    "clarity",
+                                    "customized view"
+                                ],
+                                "business_area": "reviews",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Cart System",
+            "description": "Cart includes several key features to facilitate the shopping experience for customers",
+            "childType": "checkBox",
+            "id": "mp1qtl8",
+            "context": {
+                "keywords": [
+                    "shopping cart",
+                    "cart functionality",
+                    "cart page",
+                    "add to cart system"
+                ],
+                "synonyms": [
+                    "bag",
+                    "basket",
+                    "cart page"
+                ],
+                "user_examples": [
+                    "Users should add products to cart",
+                    "Need a cart page",
+                    "Allow users to modify items in cart"
+                ],
+                "related_goals": [
+                    "conversion",
+                    "purchase flow",
+                    "user convenience"
+                ],
+                "business_area": "cart",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Add to Cart",
+                    "description": "Allows customers to add products to their shopping cart from product pages or category listings",
+                    "id": "qLBkEjN",
+                    "context": {
+                        "keywords": [
+                            "add to cart",
+                            "add item",
+                            "product adding"
+                        ],
+                        "synonyms": [
+                            "add item to bag"
+                        ],
+                        "user_examples": [
+                            "Users must add items to cart"
+                        ],
+                        "related_goals": [
+                            "purchase initiation"
+                        ],
+                        "business_area": "cart",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "View Cart",
+                    "description": "Provides a way for customers to view the contents of their shopping cart, including the quantity and price of each item",
+                    "id": "CF9u3iV",
+                    "context": {
+                        "keywords": [
+                            "view cart",
+                            "cart page",
+                            "see cart items"
+                        ],
+                        "synonyms": [
+                            "cart overview"
+                        ],
+                        "user_examples": [
+                            "Show cart items"
+                        ],
+                        "related_goals": [
+                            "clarity",
+                            "visibility"
+                        ],
+                        "business_area": "cart",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Edit Cart",
+                    "description": "Enables customers to modify the quantity of items in their cart or remove items they no longer wish to purchase",
+                    "id": "EPE3Eel",
+                    "context": {
+                        "keywords": [
+                            "edit cart",
+                            "update cart",
+                            "remove items"
+                        ],
+                        "synonyms": [
+                            "modify cart"
+                        ],
+                        "user_examples": [
+                            "Allow quantity update",
+                            "Users can remove items"
+                        ],
+                        "related_goals": [
+                            "user flexibility"
+                        ],
+                        "business_area": "cart",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Proceed to Checkout",
+                    "description": "Directs customers to the checkout process, where they can finalize their purchases and provide payment and shipping information",
+                    "id": "kZDqScw",
+                    "context": {
+                        "keywords": [
+                            "checkout button",
+                            "go to checkout"
+                        ],
+                        "synonyms": [
+                            "proceed button"
+                        ],
+                        "user_examples": [
+                            "Add checkout button"
+                        ],
+                        "related_goals": [
+                            "conversion",
+                            "purchase completion"
+                        ],
+                        "business_area": "cart",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Save for Later",
+                    "description": "Offers an option to move items from their cart to a wishlist section, allowing them to revisit and purchase those items at a later time",
+                    "id": "QhuddLZ",
+                    "context": {
+                        "keywords": [
+                            "save for later",
+                            "move to wishlist"
+                        ],
+                        "synonyms": [
+                            "save item"
+                        ],
+                        "user_examples": [
+                            "Add save for later button"
+                        ],
+                        "related_goals": [
+                            "future purchase intent"
+                        ],
+                        "business_area": "cart",
+                        "importance": "low",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Order Summary",
+                    "description": "Summarizes the items in the customer's cart, including the total price, taxes, shipping costs, and any discounts applied",
+                    "id": "9yqlysP",
+                    "context": {
+                        "keywords": [
+                            "order summary",
+                            "cart summary",
+                            "total calculation"
+                        ],
+                        "synonyms": [
+                            "summary box"
+                        ],
+                        "user_examples": [
+                            "Show total amount",
+                            "Show tax and shipping"
+                        ],
+                        "related_goals": [
+                            "transparency"
+                        ],
+                        "business_area": "cart",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Continue Shopping",
+                    "description": "Provides a link or button for customers to return to browsing products after viewing their cart",
+                    "id": "GPbTBle",
+                    "context": {
+                        "keywords": [
+                            "continue shopping",
+                            "back to browsing"
+                        ],
+                        "synonyms": [
+                            "return to shop"
+                        ],
+                        "user_examples": [
+                            "Add continue shopping button"
+                        ],
+                        "related_goals": [
+                            "user flow"
+                        ],
+                        "business_area": "cart",
+                        "importance": "low",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Checkout Process",
+            "description": "This process is to facilitate the final steps of a customer's purchase",
+            "childType": "checkBox",
+            "id": "QucXmco",
+            "context": {
+                "keywords": [
+                    "checkout",
+                    "purchase completion",
+                    "final step",
+                    "payment and shipping"
+                ],
+                "synonyms": [
+                    "checkout flow",
+                    "place order process"
+                ],
+                "user_examples": [
+                    "Need full checkout process",
+                    "Add payment and coupon options",
+                    "User should complete order smoothly"
+                ],
+                "related_goals": [
+                    "conversion",
+                    "payment processing",
+                    "user confidence"
+                ],
+                "business_area": "checkout",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Coupon system",
+                    "description": "Allows businesses to offer discounts and promotions to attract customers, encourage purchases, and increase sales",
+                    "childType": "checkBox",
+                    "id": "uit0y6g",
+                    "context": {
+                        "keywords": [
+                            "coupon",
+                            "discount",
+                            "promo code"
+                        ],
+                        "synonyms": [
+                            "voucher system"
+                        ],
+                        "user_examples": [
+                            "Add coupon feature",
+                            "Provide discounts"
+                        ],
+                        "related_goals": [
+                            "sales increase",
+                            "customer retention"
+                        ],
+                        "business_area": "marketing",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Coupon Creation",
+                            "description": "Allows Admins/Vendors to create new coupons with attributes like discount percentage,amount etc",
+                            "id": "nxhE9at",
+                            "context": {
+                                "keywords": [
+                                    "create coupon",
+                                    "setup promo"
+                                ],
+                                "synonyms": [
+                                    "coupon generation"
+                                ],
+                                "user_examples": [
+                                    "Admin creates coupons"
+                                ],
+                                "related_goals": [
+                                    "campaigns"
+                                ],
+                                "business_area": "marketing",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "multi-vendor",
+                                    "single-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Coupon Management",
+                            "description": "Provides tools to manage existing coupons, including editing details, activating or deactivating coupons etc",
+                            "id": "tMYMaTn",
+                            "context": {
+                                "keywords": [
+                                    "coupon management",
+                                    "edit coupon",
+                                    "activate coupon"
+                                ],
+                                "synonyms": [
+                                    "manage vouchers"
+                                ],
+                                "user_examples": [
+                                    "Need coupon editing"
+                                ],
+                                "related_goals": [
+                                    "control"
+                                ],
+                                "business_area": "marketing",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Coupon Distribution",
+                            "description": "Offers various methods for distributing coupons to customers, such as email campaigns, social media promotions etc",
+                            "id": "NDJEGQj",
+                            "context": {
+                                "keywords": [
+                                    "distribute coupons",
+                                    "coupon campaign"
+                                ],
+                                "synonyms": [
+                                    "promo distribution"
+                                ],
+                                "user_examples": [
+                                    "Send coupons to users"
+                                ],
+                                "related_goals": [
+                                    "reach",
+                                    "marketing"
+                                ],
+                                "business_area": "marketing",
+                                "importance": "low",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Coupon Tracking",
+                            "description": "Provides tracking dashboards to monitor coupon usage by customers",
+                            "id": "Kzfc4yl",
+                            "context": {
+                                "keywords": [
+                                    "coupon tracking",
+                                    "coupon analytics"
+                                ],
+                                "synonyms": [
+                                    "coupon usage stats"
+                                ],
+                                "user_examples": [
+                                    "Track coupon usage"
+                                ],
+                                "related_goals": [
+                                    "insights"
+                                ],
+                                "business_area": "marketing",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Coupon Types",
+                            "description": "Types of coupons allowed to generate for customer usage",
+                            "childType": "checkBox",
+                            "id": "Rtc5jIF",
+                            "context": {
+                                "keywords": [
+                                    "coupon types",
+                                    "single use",
+                                    "multi use"
+                                ],
+                                "synonyms": [
+                                    "voucher types"
+                                ],
+                                "user_examples": [
+                                    "Need single/multi use coupons"
+                                ],
+                                "related_goals": [
+                                    "discount flexibility"
+                                ],
+                                "business_area": "marketing",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            },
+                            "features": [
+                                {
+                                    "name": "Single-Use Coupons",
+                                    "description": "These coupons can only be redeemed once, ensuring that each coupon code can only be used by a single customer",
+                                    "id": "Vu67hVe",
+                                    "context": {
+                                        "keywords": [
+                                            "single-use coupon",
+                                            "one-time coupon"
+                                        ],
+                                        "synonyms": [
+                                            "single redeem"
+                                        ],
+                                        "user_examples": [
+                                            "One-time use coupon"
+                                        ],
+                                        "related_goals": [
+                                            "limited promos"
+                                        ],
+                                        "business_area": "marketing",
+                                        "importance": "low",
+                                        "relevance_for": [
+                                            "single-vendor",
+                                            "multi-vendor"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "Multi-Use",
+                                    "description": "These coupons can be redeemed multiple times by different customers until the usage limit or expiration date is reached",
+                                    "id": "JkEchcN",
+                                    "context": {
+                                        "keywords": [
+                                            "multi-use coupon",
+                                            "reusable coupon"
+                                        ],
+                                        "synonyms": [
+                                            "multiple redeem"
+                                        ],
+                                        "user_examples": [
+                                            "Multi-use coupons"
+                                        ],
+                                        "related_goals": [
+                                            "flexible promotion"
+                                        ],
+                                        "business_area": "marketing",
+                                        "importance": "medium",
+                                        "relevance_for": [
+                                            "single-vendor",
+                                            "multi-vendor"
+                                        ]
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "Payment Gateway",
+                    "description": "Payment gateway is used to securely process online transactions and facilitate payments for the goods purchased by customers",
+                    "childType": "checkBox",
+                    "id": "ooA3LXx",
+                    "context": {
+                        "keywords": [
+                            "payment gateway",
+                            "online payment",
+                            "payment processing"
+                        ],
+                        "synonyms": [
+                            "payment system"
+                        ],
+                        "user_examples": [
+                            "Need online payments",
+                            "Add COD and Razorpay",
+                            "Support UPI payments"
+                        ],
+                        "related_goals": [
+                            "secure payments",
+                            "conversion"
+                        ],
+                        "business_area": "payments",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Payment Processing",
+                            "description": "Ensures that customer payment information is encrypted and securely transmitted for the purchase",
+                            "id": "XSfZaqG",
+                            "context": {
+                                "keywords": [
+                                    "process payments",
+                                    "secure payments"
+                                ],
+                                "synonyms": [
+                                    "payment encryption"
+                                ],
+                                "user_examples": [
+                                    "Need secure payment processing"
+                                ],
+                                "related_goals": [
+                                    "security"
+                                ],
+                                "business_area": "payments",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Payment Methods",
+                            "description": "Supports various payment methods including credit/debit cards, digital wallets",
+                            "childType": "radio",
+                            "id": "Wdu6cG9",
+                            "context": {
+                                "keywords": [
+                                    "payment methods",
+                                    "payment options"
+                                ],
+                                "synonyms": [
+                                    "payment modes"
+                                ],
+                                "user_examples": [
+                                    "Add all payment options"
+                                ],
+                                "related_goals": [
+                                    "flexibility"
+                                ],
+                                "business_area": "payments",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            },
+                            "features": [
+                                {
+                                    "name": "COD",
+                                    "description": "With cash on delivery, customers pay for their orders in cash upon delivery",
+                                    "id": "CMoLi6B",
+                                    "context": {
+                                        "keywords": [
+                                            "cash on delivery",
+                                            "COD"
+                                        ],
+                                        "synonyms": [
+                                            "pay on delivery"
+                                        ],
+                                        "user_examples": [
+                                            "Need COD option"
+                                        ],
+                                        "related_goals": [
+                                            "trust"
+                                        ],
+                                        "business_area": "payments",
+                                        "importance": "medium",
+                                        "relevance_for": [
+                                            "single-vendor",
+                                            "multi-vendor"
+                                        ]
+                                    }
+                                },
+                                {
+                                    "name": "Third Party gateways",
+                                    "description": "These are external payment processing services that have most of the payment methods that enable ecommerce businesses to accept online payments from customers",
+                                    "childType": "radio",
+                                    "id": "a9fcKn9",
+                                    "context": {
+                                        "keywords": [
+                                            "third party gateway",
+                                            "razorpay",
+                                            "stripe",
+                                            "instamojo"
+                                        ],
+                                        "synonyms": [
+                                            "external payment gateway"
+                                        ],
+                                        "user_examples": [
+                                            "Add Razorpay",
+                                            "Use Stripe for payments"
+                                        ],
+                                        "related_goals": [
+                                            "easy integration"
+                                        ],
+                                        "business_area": "payments",
+                                        "importance": "high",
+                                        "relevance_for": [
+                                            "single-vendor",
+                                            "multi-vendor"
+                                        ]
+                                    },
+                                    "features": [
+                                        {
+                                            "name": "RazorPay",
+                                            "description": " ",
+                                            "id": "6uaaJcP",
+                                            "context": {
+                                                "keywords": [
+                                                    "RazorPay",
+                                                    "razorpay payment"
+                                                ],
+                                                "synonyms": [
+                                                    "razorpay gateway"
+                                                ],
+                                                "user_examples": [
+                                                    "Use Razorpay"
+                                                ],
+                                                "related_goals": [
+                                                    "easy UPI integration"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "high",
+                                                "relevance_for": [
+                                                    "india",
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "name": "Stripe",
+                                            "description": " ",
+                                            "id": "EBDHkMB",
+                                            "context": {
+                                                "keywords": [
+                                                    "stripe",
+                                                    "stripe payment"
+                                                ],
+                                                "synonyms": [
+                                                    "stripe gateway"
+                                                ],
+                                                "user_examples": [
+                                                    "Integrate Stripe"
+                                                ],
+                                                "related_goals": [
+                                                    "global payments"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "high",
+                                                "relevance_for": [
+                                                    "international",
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "name": "Instamojo",
+                                            "description": " ",
+                                            "id": "W6TIclH",
+                                            "context": {
+                                                "keywords": [
+                                                    "instamojo",
+                                                    "instamojo gateway"
+                                                ],
+                                                "synonyms": [
+                                                    "instamojo payment"
+                                                ],
+                                                "user_examples": [
+                                                    "Add Instamojo for India"
+                                                ],
+                                                "related_goals": [
+                                                    "startup friendly"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "medium",
+                                                "relevance_for": [
+                                                    "india",
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "name": "Others",
+                                            "description": " ",
+                                            "id": "tTVFlHX",
+                                            "context": {
+                                                "keywords": [
+                                                    "other gateways",
+                                                    "custom gateway"
+                                                ],
+                                                "synonyms": [
+                                                    "additional payment"
+                                                ],
+                                                "user_examples": [
+                                                    "Use some other gateway"
+                                                ],
+                                                "related_goals": [
+                                                    "flexibility"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "low",
+                                                "relevance_for": [
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Other Gateways",
+                                    "description": "These are main payment processing services integrated using apis on website. These features comes by default in third party gateways",
+                                    "childType": "checkBox",
+                                    "id": "MujAqzq",
+                                    "context": {
+                                        "keywords": [
+                                            "payment methods",
+                                            "cards",
+                                            "upi",
+                                            "wallets"
+                                        ],
+                                        "synonyms": [
+                                            "direct payment integrations"
+                                        ],
+                                        "user_examples": [
+                                            "Add card, UPI, net banking"
+                                        ],
+                                        "related_goals": [
+                                            "payment flexibility"
+                                        ],
+                                        "business_area": "payments",
+                                        "importance": "high",
+                                        "relevance_for": [
+                                            "single-vendor",
+                                            "multi-vendor"
+                                        ]
+                                    },
+                                    "features": [
+                                        {
+                                            "name": "Credit/Debit Cards",
+                                            "description": "Customers can pay for their purchases using major credit cards or debit cards",
+                                            "id": "0Beg63l",
+                                            "context": {
+                                                "keywords": [
+                                                    "card payment",
+                                                    "visa",
+                                                    "mastercard"
+                                                ],
+                                                "synonyms": [
+                                                    "credit card payment"
+                                                ],
+                                                "user_examples": [
+                                                    "Support card payments"
+                                                ],
+                                                "related_goals": [
+                                                    "global compatibility"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "high",
+                                                "relevance_for": [
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "name": "Net Banking",
+                                            "description": "Customers can initiate a direct bank transfer to pay for their purchases",
+                                            "id": "Kg1l0wK",
+                                            "context": {
+                                                "keywords": [
+                                                    "net banking",
+                                                    "bank transfer"
+                                                ],
+                                                "synonyms": [
+                                                    "direct bank payment"
+                                                ],
+                                                "user_examples": [
+                                                    "Allow net banking"
+                                                ],
+                                                "related_goals": [
+                                                    "bank-based payment"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "medium",
+                                                "relevance_for": [
+                                                    "india",
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "name": "Paypal",
+                                            "description": "Used to make direct online payments. It is mostly used for global payments",
+                                            "id": "QXdMbfC",
+                                            "context": {
+                                                "keywords": [
+                                                    "paypal",
+                                                    "paypal payment"
+                                                ],
+                                                "synonyms": [
+                                                    "paypal gateway"
+                                                ],
+                                                "user_examples": [
+                                                    "Add PayPal"
+                                                ],
+                                                "related_goals": [
+                                                    "international payments"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "medium",
+                                                "relevance_for": [
+                                                    "international",
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "name": "Paytm",
+                                            "description": "Used to make direct online payments using upi or wallet. It is mostly used for indian payments",
+                                            "id": "iZNi2fJ",
+                                            "context": {
+                                                "keywords": [
+                                                    "paytm",
+                                                    "paytm wallet",
+                                                    "paytm upi"
+                                                ],
+                                                "synonyms": [
+                                                    "paytm payment"
+                                                ],
+                                                "user_examples": [
+                                                    "Integrate Paytm"
+                                                ],
+                                                "related_goals": [
+                                                    "fast UPI payments"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "medium",
+                                                "relevance_for": [
+                                                    "india",
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "name": "GooglePay",
+                                            "description": "Used to make direct online payments using upi. It is mostly used for indian payments",
+                                            "id": "4qYsnfG",
+                                            "context": {
+                                                "keywords": [
+                                                    "google pay",
+                                                    "gpay",
+                                                    "upi payment"
+                                                ],
+                                                "synonyms": [
+                                                    "gpay payments"
+                                                ],
+                                                "user_examples": [
+                                                    "Add Google Pay"
+                                                ],
+                                                "related_goals": [
+                                                    "upi convenience"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "high",
+                                                "relevance_for": [
+                                                    "india",
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        },
+                                        {
+                                            "name": "PhonePay",
+                                            "description": "Used to make direct online payments using upi. It is mostly used for indian payments",
+                                            "id": "Ak36IjM",
+                                            "context": {
+                                                "keywords": [
+                                                    "phonepe",
+                                                    "phonepe upi"
+                                                ],
+                                                "synonyms": [
+                                                    "phonepay payment"
+                                                ],
+                                                "user_examples": [
+                                                    "Add PhonePe"
+                                                ],
+                                                "related_goals": [
+                                                    "upi speed"
+                                                ],
+                                                "business_area": "payments",
+                                                "importance": "high",
+                                                "relevance_for": [
+                                                    "india",
+                                                    "single-vendor",
+                                                    "multi-vendor"
+                                                ]
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Help/Support",
+            "description": "Links to customer support resources such as FAQs, contact information etc",
+            "childType": "checkBox",
+            "id": "gYo3bti",
+            "context": {
+                "keywords": [
+                    "help",
+                    "support",
+                    "customer support",
+                    "faqs",
+                    "chat support"
+                ],
+                "synonyms": [
+                    "support center",
+                    "help center"
+                ],
+                "user_examples": [
+                    "Users should get support",
+                    "Add FAQs and chat option",
+                    "I want chatbot for customer help"
+                ],
+                "related_goals": [
+                    "customer satisfaction",
+                    "usability"
+                ],
+                "business_area": "support",
+                "importance": "medium",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "FAQ and Help Guidelines",
+                    "description": "A section containing frequently asked questions and helpful guidelines to assist customers in resolving common queries",
+                    "id": "HYR4n5M",
+                    "context": {
+                        "keywords": [
+                            "FAQ",
+                            "help",
+                            "common questions"
+                        ],
+                        "synonyms": [
+                            "help articles"
+                        ],
+                        "user_examples": [
+                            "Add FAQ page"
+                        ],
+                        "related_goals": [
+                            "self-service"
+                        ],
+                        "business_area": "support",
+                        "importance": "low",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Live chat assistance",
+                    "description": "A real-time communication tool that allows customers to interact with customer support representatives or agents directly through text-based chat",
+                    "id": "5XMrP9s",
+                    "context": {
+                        "keywords": [
+                            "live chat",
+                            "customer chat",
+                            "chat support"
+                        ],
+                        "synonyms": [
+                            "chat with agent"
+                        ],
+                        "user_examples": [
+                            "Add live chat"
+                        ],
+                        "related_goals": [
+                            "instant support"
+                        ],
+                        "business_area": "support",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Chatbot",
+                    "description": "A virtual assistant that utilizes artificial intelligence 'AI' technology to interact with customers and provide assistance",
+                    "id": "Xp6Otzw",
+                    "context": {
+                        "keywords": [
+                            "chatbot",
+                            "AI assistant",
+                            "automated support"
+                        ],
+                        "synonyms": [
+                            "bot support"
+                        ],
+                        "user_examples": [
+                            "Add AI chatbot"
+                        ],
+                        "related_goals": [
+                            "24/7 automation"
+                        ],
+                        "business_area": "support",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "About Us",
+            "description": "Information about the company, its mission, history, and other relevant details",
+            "id": "zCHDBWO",
+            "context": {
+                "keywords": [
+                    "about us",
+                    "company info",
+                    "mission",
+                    "company story"
+                ],
+                "synonyms": [
+                    "about page",
+                    "who we are"
+                ],
+                "user_examples": [
+                    "Need an about us page",
+                    "Add company mission and story"
+                ],
+                "related_goals": [
+                    "branding",
+                    "trust building"
+                ],
+                "business_area": "information",
+                "importance": "low",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Contact Us",
+            "description": "Links or forms for users to get in touch with the company for inquiries, feedback, or support",
+            "id": "5TVSypk",
+            "context": {
+                "keywords": [
+                    "contact",
+                    "support",
+                    "inquiries",
+                    "customer contact"
+                ],
+                "synonyms": [
+                    "contact page",
+                    "support contact"
+                ],
+                "user_examples": [
+                    "Add contact form",
+                    "Users should contact support easily"
+                ],
+                "related_goals": [
+                    "customer support",
+                    "engagement"
+                ],
+                "business_area": "support",
+                "importance": "medium",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Newsletter",
+            "description": "A feature that allows customers to subscribe to the website's newsletter to receive updates, promotions, and news via email",
+            "id": "YMRZ63y",
+            "context": {
+                "keywords": [
+                    "newsletter",
+                    "email subscription",
+                    "email marketing"
+                ],
+                "synonyms": [
+                    "subscription box"
+                ],
+                "user_examples": [
+                    "Add newsletter signup",
+                    "Users should subscribe for updates"
+                ],
+                "related_goals": [
+                    "customer retention",
+                    "marketing"
+                ],
+                "business_area": "marketing",
+                "importance": "medium",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Privacy Policy",
+            "description": "Links to legal documents outlining the website's privacy policy protecting users info and detail",
+            "id": "kndbzT5",
+            "context": {
+                "keywords": [
+                    "privacy policy",
+                    "data protection",
+                    "legal info"
+                ],
+                "synonyms": [
+                    "privacy notice"
+                ],
+                "user_examples": [
+                    "Add privacy policy link",
+                    "Need policy for user data handling"
+                ],
+                "related_goals": [
+                    "legal compliance",
+                    "trust"
+                ],
+                "business_area": "legal",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Terms of Service",
+            "description": "Links to legal documents outlining the website's terms of service, and other important legal information",
+            "id": "hmSdgHk",
+            "context": {
+                "keywords": [
+                    "terms of service",
+                    "tos",
+                    "legal terms"
+                ],
+                "synonyms": [
+                    "terms and conditions"
+                ],
+                "user_examples": [
+                    "Add terms and conditions",
+                    "We need terms page"
+                ],
+                "related_goals": [
+                    "legal compliance"
+                ],
+                "business_area": "legal",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Footer",
+            "description": "Bottom segment of the website which usually consist of privacy policy, terms of service, contact us etc links of the website",
+            "id": "7oYHFb6",
+            "context": {
+                "keywords": [
+                    "footer",
+                    "bottom section",
+                    "footer links"
+                ],
+                "synonyms": [
+                    "website footer"
+                ],
+                "user_examples": [
+                    "Add footer links",
+                    "Need footer with policies and contact"
+                ],
+                "related_goals": [
+                    "navigation",
+                    "legal info access"
+                ],
+                "business_area": "layout",
+                "importance": "low",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Account and profile",
+            "description": "Allows users to update and manage their profile information, including personal details, contact information, shipping addresses etc",
+            "id": "1lx4PG7",
+            "context": {
+                "keywords": [
+                    "user account",
+                    "profile management",
+                    "account settings"
+                ],
+                "synonyms": [
+                    "user profile"
+                ],
+                "user_examples": [
+                    "Users should edit their profile",
+                    "Add address management"
+                ],
+                "related_goals": [
+                    "user control",
+                    "personalization"
+                ],
+                "business_area": "user-management",
+                "importance": "high",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            }
+        },
+        {
+            "name": "Addons",
+            "description": "Additional functionalities that can be integrated into the ecommerce website to enhance its capabilities",
+            "childType": "checkBox",
+            "id": "J51IHWC",
+            "context": {
+                "keywords": [
+                    "addons",
+                    "additional features",
+                    "extensions",
+                    "integrations"
+                ],
+                "synonyms": [
+                    "extra features"
+                ],
+                "user_examples": [
+                    "Add mobile app",
+                    "Need wallet system",
+                    "Add Google Analytics"
+                ],
+                "related_goals": [
+                    "feature expansion",
+                    "capability enhancement"
+                ],
+                "business_area": "enhancements",
+                "importance": "medium",
+                "relevance_for": [
+                    "single-vendor",
+                    "multi-vendor"
+                ]
+            },
+            "features": [
+                {
+                    "name": "Mobile App",
+                    "description": "A mobile application version of the ecommerce website designed specifically for smartphones and tablets",
+                    "childType": "checkBox",
+                    "id": "j1DCt0X",
+                    "context": {
+                        "keywords": [
+                            "mobile app",
+                            "android app",
+                            "ios app",
+                            "mobile platform"
+                        ],
+                        "synonyms": [
+                            "mobile version"
+                        ],
+                        "user_examples": [
+                            "Need Android and iOS app",
+                            "Provide mobile app option"
+                        ],
+                        "related_goals": [
+                            "mobile presence",
+                            "user accessibility"
+                        ],
+                        "business_area": "mobile",
+                        "importance": "high",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    },
+                    "features": [
+                        {
+                            "name": "Android",
+                            "description": "A mobile application version of the ecommerce website designed specifically for Android Phones",
+                            "id": "UbBdtgM",
+                            "context": {
+                                "keywords": [
+                                    "android app",
+                                    "play store app"
+                                ],
+                                "synonyms": [
+                                    "android version"
+                                ],
+                                "user_examples": [
+                                    "Need Android App"
+                                ],
+                                "related_goals": [
+                                    "android users"
+                                ],
+                                "business_area": "mobile",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "IOS",
+                            "description": "A mobile application version of the ecommerce website designed specifically for iPhones",
+                            "id": "O6ukJBk",
+                            "context": {
+                                "keywords": [
+                                    "ios app",
+                                    "iphone app",
+                                    "app store app"
+                                ],
+                                "synonyms": [
+                                    "ios version"
+                                ],
+                                "user_examples": [
+                                    "Need iOS App"
+                                ],
+                                "related_goals": [
+                                    "apple users"
+                                ],
+                                "business_area": "mobile",
+                                "importance": "medium",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        },
+                        {
+                            "name": "Hybrid",
+                            "description": "A mobile application version of the ecommerce website designed for both Android and iPhones",
+                            "id": "fLjzkJ0",
+                            "context": {
+                                "keywords": [
+                                    "hybrid app",
+                                    "cross platform app"
+                                ],
+                                "synonyms": [
+                                    "flutter app",
+                                    "react native app"
+                                ],
+                                "user_examples": [
+                                    "Need hybrid app",
+                                    "Create both iOS and Android together"
+                                ],
+                                "related_goals": [
+                                    "fast development",
+                                    "cost saving"
+                                ],
+                                "business_area": "mobile",
+                                "importance": "high",
+                                "relevance_for": [
+                                    "single-vendor",
+                                    "multi-vendor"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Personal Wallet",
+                    "description": "A personal digital wallet acting as payment system allowing users to securely store their payment information and make purchases with ease",
+                    "id": "IdS4L4g",
+                    "context": {
+                        "keywords": [
+                            "wallet",
+                            "digital wallet",
+                            "site wallet"
+                        ],
+                        "synonyms": [
+                            "store wallet"
+                        ],
+                        "user_examples": [
+                            "Add personal wallet for users"
+                        ],
+                        "related_goals": [
+                            "repeat purchases",
+                            "fast checkout"
+                        ],
+                        "business_area": "payments",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Google Analytics",
+                    "description": "A web analytics service provided by Google that tracks and analyzes website traffic, user behavior, and other key metrics",
+                    "id": "ADbrmb9",
+                    "context": {
+                        "keywords": [
+                            "google analytics",
+                            "analytics",
+                            "tracking"
+                        ],
+                        "synonyms": [
+                            "GA"
+                        ],
+                        "user_examples": [
+                            "Add analytics tracking",
+                            "Track website visitors"
+                        ],
+                        "related_goals": [
+                            "insights",
+                            "performance analysis"
+                        ],
+                        "business_area": "analytics",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                },
+                {
+                    "name": "Multi-Currency Support",
+                    "description": "A feature that enables the ecommerce website to display product prices and accept payments in multiple global currencies",
+                    "id": "kjNaEJG",
+                    "context": {
+                        "keywords": [
+                            "multi currency",
+                            "global currency",
+                            "currency switcher"
+                        ],
+                        "synonyms": [
+                            "currency support"
+                        ],
+                        "user_examples": [
+                            "Need USD and Euro support",
+                            "Users should switch currency"
+                        ],
+                        "related_goals": [
+                            "international selling"
+                        ],
+                        "business_area": "global-sales",
+                        "importance": "medium",
+                        "relevance_for": [
+                            "international",
+                            "single-vendor",
+                            "multi-vendor"
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}
